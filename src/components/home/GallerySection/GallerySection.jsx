@@ -1,26 +1,34 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, MQ, useGSAP } from "@/lib/animations";
 import { images } from "@/data/images";
 import { cx } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
+import Icon from "@/components/ui/Icon";
+import CurvedGallery from "./CurvedGallery";
 import "./GallerySection.scss";
 
-// 7 tiles: wide + 5 + wide fills 3 rows on desktop; on tablets the last tile spans both columns.
 const DEFAULT_ITEMS = [
-  { ...images.officeLoft, caption: "The studio", size: "wide" },
-  { ...images.teamMeeting, caption: "Sprint planning" },
-  { ...images.teamDiscussion, caption: "Design reviews" },
-  { ...images.teamPresentation, caption: "Demo days" },
-  { ...images.codeDark, caption: "Deep work" },
-  { ...images.analyticsLaptop, caption: "Measuring impact" },
-  { ...images.officeWindow, caption: "Room to think", size: "wide" },
+  { ...images.officeLoft, caption: "The studio", note: "Where every project starts" },
+  { ...images.teamMeeting, caption: "Sprint planning", note: "Clear goals, every two weeks" },
+  { ...images.teamDiscussion, caption: "Design reviews", note: "Details debated, decisions made" },
+  { ...images.teamPresentation, caption: "Demo days", note: "Working software, shown early" },
+  { ...images.codeDark, caption: "Deep work", note: "Focused time to build it right" },
+  { ...images.analyticsLaptop, caption: "Measuring impact", note: "Shipping is the start, not the end" },
+  { ...images.officeWindow, caption: "Room to think", note: "Calm space for clear thinking" },
 ];
 
-/** Bento photo grid — "life at the studio". Used on Home and Careers. */
+const pad = (n) => String(n).padStart(2, "0");
+
+/**
+ * "Inside Nuvosid" — a curved three.js photo ribbon with drag, click-to-focus
+ * and gentle autoplay; GSAP drives the caption swap and section reveal.
+ * Falls back to a scroll-snap strip if WebGL is unavailable. Used on Home
+ * and Careers.
+ */
 export default function GallerySection({
   eyebrow = "Inside Nuvosid",
   segments = [{ text: "Where ideas" }, { text: "take shape.", highlight: true }],
@@ -29,31 +37,42 @@ export default function GallerySection({
   alt = false,
 }) {
   const root = useRef(null);
+  const api = useRef(null);
+  const [active, setActive] = useState(0);
+  const [status, setStatus] = useState("loading");
+  const onActive = useCallback((i) => setActive(i), []);
+  const onStatus = useCallback((s) => setStatus(s), []);
+  const current = items[active];
 
+  // Section reveal (once)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        gsap.utils.toArray(".gallery__item").forEach((item, i) => {
-          gsap.set(item, { autoAlpha: 1 });
-          gsap.from(item, {
-            y: 60,
-            autoAlpha: 0,
-            duration: 1.1,
-            delay: (i % 3) * 0.08,
-            clearProps: "transform",
-            scrollTrigger: { trigger: item, start: "top 90%", once: true },
-          });
-          gsap.fromTo(
-            item.querySelector(".gallery__img"),
-            { yPercent: -6, scale: 1.12 },
-            { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: true } }
-          );
+        gsap.from(".gallery__bar > *", {
+          y: 24,
+          autoAlpha: 0,
+          duration: 1,
+          stagger: 0.1,
+          ease: "expo.out",
+          scrollTrigger: { trigger: ".gallery__stage", start: "top 75%", once: true },
         });
       });
       return () => mm.revert();
     },
     { scope: root }
+  );
+
+  // Caption swap whenever the centred photo changes
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.fromTo(".gallery__cap-line > *", { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.06, ease: "expo.out" });
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [active], revertOnUpdate: true }
   );
 
   return (
@@ -69,18 +88,75 @@ export default function GallerySection({
             </FadeIn>
           </div>
         </div>
-
-        <ul className="gallery__grid">
-          {items.map((it) => (
-            <li key={it.caption} className={cx("gallery__item", it.size && `is-${it.size}`)} data-reveal="">
-              <figure>
-                <Image src={it.src} alt={it.alt} fill placeholder="blur" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" className="gallery__img" />
-                <figcaption className="mono">{it.caption}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      {/* 3D ribbon */}
+      <div className={cx("gallery__stage", `is-${status}`)}>
+        {status !== "fallback" && (
+          <CurvedGallery items={items} onActive={onActive} onStatus={onStatus} apiRef={api} className="gallery__canvas" />
+        )}
+        {status === "fallback" && (
+          <ul className="gallery__strip">
+            {items.map((it) => (
+              <li key={it.caption}>
+                <Image src={it.src} alt={it.alt} fill placeholder="blur" sizes="80vw" />
+                <span>{it.caption}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Caption + controls */}
+      {status !== "fallback" && (
+        <div className="container">
+          <div className="gallery__bar">
+            <div className="gallery__caption" aria-live="polite">
+              <span className="gallery__index">
+                {pad(active + 1)}
+                <small> / {pad(items.length)}</small>
+              </span>
+              <span className="gallery__cap-line">
+                <strong>{current.caption}</strong>
+              </span>
+              {current.note && (
+                <span className="gallery__cap-line gallery__cap-note">
+                  <span>{current.note}</span>
+                </span>
+              )}
+            </div>
+
+            <div className="gallery__progress" aria-hidden="true">
+              {items.map((it, i) => (
+                <span key={it.caption} className={cx(i === active && "is-active", i < active && "is-past")} />
+              ))}
+            </div>
+
+            <div className="gallery__controls">
+              <span className="gallery__hint">
+                <Icon name="arrow-left" />
+                Drag to explore
+                <Icon name="arrow-right" />
+              </span>
+              <button type="button" className="gallery__btn" aria-label="Previous photo" onClick={() => api.current?.go(-1)}>
+                <Icon name="arrow-left" />
+              </button>
+              <button type="button" className="gallery__btn" aria-label="Next photo" onClick={() => api.current?.go(1)}>
+                <Icon name="arrow-right" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Accessible list of the photos */}
+      <ul className="sr-only">
+        {items.map((it) => (
+          <li key={it.caption}>
+            {it.caption}: {it.alt}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

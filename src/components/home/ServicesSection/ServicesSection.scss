@@ -1,15 +1,23 @@
 @use "styles/abstracts" as *;
 
 .services {
+  &__head {
+    margin-bottom: 0;
+  }
   &__body {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    // list and panel share one height on desktop
+    > [class*="col-"] > div {
+      height: 100%;
+    }
   }
 
   // ----- List -----
   &__list {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.25rem;
 
     // Mobile/tablet: horizontally scrolling tab strip
     @include down(lg) {
@@ -26,46 +34,74 @@
     }
   }
 
+  // Sliding highlight that glides to the active item (GSAP)
+  &__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    z-index: 0;
+    visibility: hidden;
+    border-radius: $radius-md;
+    border: 1px solid var(--border-strong);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+      var(--surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 40px -24px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 22%;
+      bottom: 22%;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    @include down(lg) {
+      display: none;
+    }
+  }
+
   &__item {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 2.5rem 1fr auto;
     align-items: center;
     gap: 0.75rem;
     width: 100%;
-    padding: 1.05rem 1.1rem;
+    padding: 0.95rem 1.25rem;
     border-radius: $radius-md;
     text-align: left;
     color: var(--text-muted);
     border: 1px solid transparent;
-    transition:
-      background-color $dur-base $ease-out,
-      color $dur-base $ease-out,
-      border-color $dur-base $ease-out,
-      padding $dur-base $ease-out;
+    background: transparent;
+    transition: color $dur-base $ease-out;
 
+    // hairline separators (hidden next to the highlight)
     &::after {
       content: "";
       position: absolute;
-      left: 1.1rem;
-      right: 1.1rem;
-      bottom: -0.2rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      bottom: -0.15rem;
       height: 1px;
       background: var(--border);
+      transition: opacity $dur-base;
+    }
+    &.is-active::after,
+    &:has(+ .is-active)::after {
+      opacity: 0;
     }
 
     &.is-active {
-      background: var(--surface);
-      border-color: var(--border);
       color: var(--text);
-      @include up(lg) {
-        padding-left: 1.5rem;
-      }
-      &::after {
-        opacity: 0;
-      }
     }
-
     @include hover {
       color: var(--text);
     }
@@ -75,17 +111,23 @@
       width: auto;
       grid-template-columns: auto auto;
       scroll-snap-align: start;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       border-color: var(--border);
       border-radius: $radius-pill;
+      &.is-active {
+        background: var(--surface);
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      }
       &::after {
         display: none;
       }
     }
   }
   &__num {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
     color: var(--text-faint);
+    transition: color $dur-base;
     .is-active & {
       color: var(--accent);
     }
@@ -93,27 +135,39 @@
   &__name {
     font-family: $font-display;
     font-weight: 600;
-    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
     letter-spacing: -0.01em;
+    transition: transform 0.5s $ease-out;
+    .is-active & {
+      transform: translateX(6px);
+    }
     @include down(lg) {
       font-size: 0.9rem;
       white-space: nowrap;
+      .is-active & {
+        transform: none;
+      }
     }
   }
   &__arrow {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
+    border: 1px solid transparent;
     color: var(--text-faint);
-    transition: all $dur-base $ease-out;
+    transition:
+      transform 0.5s $ease-out,
+      background-color $dur-base,
+      color $dur-base,
+      border-color $dur-base;
     svg {
       width: 15px;
       height: 15px;
     }
     .is-active & {
-      background: var(--gradient-btn);
+      background: var(--accent);
       color: var(--on-accent);
       transform: rotate(45deg);
     }
@@ -124,88 +178,153 @@
 
   // ----- Detail panel -----
   &__panel {
+    --mx: 50%;
+    --my: 30%;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
-    min-height: 100%;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
+    gap: 1.25rem;
+    height: 100%;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
     overflow: hidden;
-    @include up(lg) {
-      position: sticky;
-      top: calc(#{$nav-height} + 2rem);
+    transition:
+      border-color 0.5s $ease-out,
+      box-shadow 0.5s $ease-out;
+
+    // cursor spotlight
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        color-mix(in srgb, var(--accent) 10%, transparent),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.5s $ease-out;
+      pointer-events: none;
+    }
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @include hover {
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+      box-shadow: 0 30px 70px -40px color-mix(in srgb, var(--accent) 45%, transparent);
+      &::before {
+        opacity: 1;
+      }
+      .services__photo-img {
+        transform: scale(1.06);
+      }
     }
   }
+
+  // Photo grows to fill whatever height the list gives the panel
   &__photo {
     position: relative;
-    margin: calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) -0.4rem;
-    aspect-ratio: 16 / 7;
+    flex: 1 1 auto;
+    min-height: 190px;
+    margin: 0;
+    border-radius: $radius-md;
     overflow: hidden;
+    border: 1px solid var(--border);
+    @include down(lg) {
+      flex: none;
+      aspect-ratio: 16 / 8;
+      min-height: 0;
+    }
     &::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 35%, var(--surface) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 35%, transparent 70%, rgba(0, 0, 0, 0.35) 100%);
+      pointer-events: none;
     }
   }
   &__photo-img {
     object-fit: cover;
+    transition: transform 1.2s $ease-out;
   }
   &__panel-glow {
-    position: absolute;
-    inset: 0;
-    background: var(--gradient-panel);
-    pointer-events: none;
+    display: none;
   }
-  &__panel-top,
-  &__panel-main,
-  &__footer,
-  [data-anim] {
-    position: relative;
-  }
+
+  // Badge + icon overlaid on the photo
   &__panel-top {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
+  &__badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: $radius-pill;
+    background: rgba(10, 10, 10, 0.55);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
   &__panel-icon {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: $radius-sm;
-    background: var(--gradient-btn);
+    background: var(--accent);
     color: var(--on-accent);
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
     svg {
       width: 18px;
       height: 18px;
     }
   }
+
   &__panel-main {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    align-items: center;
-
   }
   &__title {
-    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
   }
   &__desc {
-    margin-top: 1rem;
+    margin: 0.6rem 0 0;
     color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 0.93rem;
+    line-height: 1.65;
   }
 
   &__label {
-    font-size: 0.8rem;
+    margin: 0;
+    font-size: 0.78rem;
     color: var(--text-faint);
   }
   &__stack {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
+    gap: 0.45rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    .chip {
+      transition:
+        border-color $dur-base,
+        color $dur-base,
+        transform $dur-base $ease-out;
+      @include hover {
+        border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+        color: var(--text);
+        transform: translateY(-2px);
+      }
+    }
   }
   &__footer {
     display: flex;
@@ -213,18 +332,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: auto;
-    padding: 1.1rem 1.25rem;
-    border-radius: $radius-md;
-    background: var(--surface-3);
-    border: 1px solid var(--border);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
   }
   &__metric {
-    margin-top: 0.25rem;
+    margin: 0.15rem 0 0;
     font-family: $font-display;
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     letter-spacing: -0.02em;
-    color: var(--accent-2);
+    color: var(--text);
   }
 }

@@ -3,8 +3,6 @@ import BrandStatement from "@/components/home/BrandStatement/BrandStatement";
 import AboutSection from "@/components/home/AboutSection/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection/ServicesSection";
 import TechnologySection from "@/components/home/TechnologySection/TechnologySection";
-import PortfolioSection from "@/components/home/PortfolioSection/PortfolioSection";
-import InnovationSection from "@/components/home/InnovationSection/InnovationSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs/WhyChooseUs";
 import ProcessSection from "@/components/home/ProcessSection/ProcessSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection/TestimonialsSection";
@@ -20,9 +18,7 @@ export default function HomePage() {
       <AboutSection />
       <ServicesSection />
       <TechnologySection />
-      <PortfolioSection />
       <GallerySection />
-      <InnovationSection />
       <WhyChooseUs />
       <TeamSection showCta />
       <ProcessSection />

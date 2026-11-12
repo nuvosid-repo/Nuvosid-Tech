@@ -1,66 +1,208 @@
 @use "styles/abstracts" as *;
 
+// =============================================================
+// Inside Nuvosid — curved three.js photo ribbon
+// =============================================================
 .gallery {
-  &__grid {
-    display: grid;
-    gap: 1rem;
-    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
-    padding: 0;
-    list-style: none;
-    grid-template-columns: 1fr;
-    grid-auto-rows: 240px;
-    @include up(md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 260px;
-    }
-    @include up(xl) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: 280px;
-    }
-  }
+  position: relative;
+  overflow: hidden;
 
-  &__item {
+  // Full-bleed stage for the WebGL ribbon
+  &__stage {
     position: relative;
-    overflow: hidden;
-    border-radius: $radius-lg;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    @include up(md) {
-      &:last-child {
-        grid-column: span 2;
-      }
-    }
-    @include up(xl) {
-      &.is-wide {
-        grid-column: span 2;
-      }
-    }
+    height: clamp(300px, 36vw, 540px);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    // fade the ribbon into the page at both sides
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 
-    figure {
+    &.is-loading::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      margin: 0;
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, transparent 50%, rgba(8, 8, 8, 0.7) 100%);
-        pointer-events: none;
-      }
+      top: 50%;
+      left: 50%;
+      width: min(46vw, 620px);
+      aspect-ratio: 3.4 / 2.25;
+      border-radius: $radius-lg;
+      background: var(--surface);
+      transform: translate(-50%, -50%);
     }
-    figcaption {
-      position: absolute;
-      left: 1.1rem;
-      bottom: 1rem;
-      z-index: 1;
-      font-size: 0.84rem;
-      letter-spacing: 0.01em;
-      color: #fff;
+    &.is-fallback {
+      height: auto;
+      mask-image: none;
+    }
+  }
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y; // vertical page scroll stays native on touch
+    user-select: none;
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
     }
   }
 
-  &__img {
-    object-fit: cover;
-    will-change: transform;
+  // ---------- Caption bar ----------
+  &__bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    @include up(md) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    @include up(lg) {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      gap: 2.5rem;
+    }
+  }
+
+  &__caption {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.1rem;
+    align-items: baseline;
+  }
+  &__index {
+    grid-row: span 2;
+    align-self: start;
+    font-family: $font-display;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-faint);
+    }
+  }
+  // masked lines for the slide-up swap
+  &__cap-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    > * {
+      display: block;
+    }
+    strong {
+      font-family: $font-display;
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+  }
+  &__cap-note {
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  // Segmented progress (one segment per photo)
+  &__progress {
+    display: none;
+    gap: 0.35rem;
+    @include up(lg) {
+      display: flex;
+    }
+    span {
+      flex: 1;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--border-strong);
+      transition: background-color 0.5s $ease-out;
+      &.is-past {
+        background: color-mix(in srgb, var(--accent) 40%, var(--border-strong));
+      }
+      &.is-active {
+        background: var(--accent);
+      }
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  &__hint {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    margin-right: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+    @include up(xl) {
+      display: inline-flex;
+    }
+  }
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: var(--text);
+    transition:
+      background-color $dur-base $ease-out,
+      border-color $dur-base $ease-out,
+      color $dur-base $ease-out,
+      transform $dur-base $ease-out;
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    @include hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      transform: scale(1.06);
+    }
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  // ---------- Fallback (no WebGL) ----------
+  &__strip {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 max(1rem, calc((100vw - #{$container-max}) / 2));
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    li {
+      position: relative;
+      flex: 0 0 min(80vw, 560px);
+      aspect-ratio: 3 / 2;
+      border-radius: $radius-lg;
+      overflow: hidden;
+      scroll-snap-align: center;
+      img {
+        object-fit: cover;
+      }
+      span {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: $radius-pill;
+        background: rgba(10, 10, 10, 0.6);
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
+    }
   }
 }

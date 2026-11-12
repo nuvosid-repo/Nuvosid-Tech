@@ -33,7 +33,18 @@ import {
   LuX,
   LuZap,
 } from "react-icons/lu";
-import { SiGreensock, SiMongodb, SiNextdotjs, SiNodedotjs, SiPython, SiReact, SiThreedotjs } from "react-icons/si";
+import {
+  SiFigma,
+  SiFirebase,
+  SiGreensock,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPython,
+  SiReact,
+  SiShopify,
+  SiThreedotjs,
+} from "react-icons/si";
 import { FaAws } from "react-icons/fa";
 import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
@@ -84,6 +95,9 @@ const ICONS = {
   aws: FaAws,
   threejs: SiThreedotjs,
   gsap: SiGreensock,
+  firebase: SiFirebase,
+  figma: SiFigma,
+  shopify: SiShopify,
   // Social
   linkedin: FaLinkedinIn,
   x: FaXTwitter,

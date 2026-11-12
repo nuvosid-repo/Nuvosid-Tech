@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations";
 import Image from "next/image";
 import { services } from "@/data/services";
@@ -22,6 +22,20 @@ export default function ServicesSection() {
   // Animate the detail panel whenever the active service changes
   useGSAP(
     () => {
+      // Sliding highlight behind the active list item (desktop list layout)
+      const ind = root.current.querySelector(".services__indicator");
+      const item = tabs.current[active];
+      if (ind && item) {
+        const instant = first.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        gsap.to(ind, {
+          y: item.offsetTop,
+          height: item.offsetHeight,
+          autoAlpha: 1,
+          duration: instant ? 0 : 0.55,
+          ease: "power3.out",
+        });
+      }
+
       if (first.current) {
         first.current = false;
         return;
@@ -33,6 +47,18 @@ export default function ServicesSection() {
     },
     { scope: root, dependencies: [active] }
   );
+
+  // Keep the sliding highlight aligned when the layout reflows
+  useEffect(() => {
+    const ind = root.current?.querySelector(".services__indicator");
+    if (!ind) return;
+    const ro = new ResizeObserver(() => {
+      const item = tabs.current[active];
+      if (item) gsap.set(ind, { y: item.offsetTop, height: item.offsetHeight });
+    });
+    ro.observe(ind.parentElement);
+    return () => ro.disconnect();
+  }, [active]);
 
   // Hover/focus moves the indicator; click/keyboard select
   const select = useCallback((i) => setActive(i), []);
@@ -74,6 +100,7 @@ export default function ServicesSection() {
         <div className="row g-4 g-xl-5 services__body">
           <div className="col-lg-6">
             <FadeIn as="div" stagger={0.05} className="services__list" role="tablist" aria-label="Services" aria-orientation="vertical">
+              <span className="services__indicator" aria-hidden="true" />
               {services.map((item, i) => (
                 <button
                   key={item.id}
@@ -108,6 +135,11 @@ export default function ServicesSection() {
                 aria-labelledby={`service-tab-${active}`}
                 aria-live="polite"
                 className="services__panel surface"
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                }}
               >
                 <div className="services__panel-glow" aria-hidden="true" />
                 <figure className="services__photo" data-anim>
@@ -120,13 +152,13 @@ export default function ServicesSection() {
                     sizes="(max-width: 991px) 100vw, 45vw"
                     className="services__photo-img"
                   />
+                  <div className="services__panel-top">
+                    <span className="services__badge">Service {String(active + 1).padStart(2, "0")}</span>
+                    <span className="services__panel-icon">
+                      <Icon name={s.icon} />
+                    </span>
+                  </div>
                 </figure>
-                <div className="services__panel-top" data-anim>
-                  <span className="tag">Service {String(active + 1).padStart(2, "0")}</span>
-                  <span className="services__panel-icon">
-                    <Icon name={s.icon} />
-                  </span>
-                </div>
 
                 <div className="services__panel-main">
                   <div>
