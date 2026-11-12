@@ -12,6 +12,9 @@ const VARIANTS = {
 
 export default function Logo({ variant = "wordmark", className, priority = false }) {
   const v = VARIANTS[variant] || VARIANTS.wordmark;
+  // `priority` is deprecated in Next 16. Every instance shares the navbar file (already
+  // downloaded), so all load eagerly; above-the-fold ones also get high fetch priority.
+  const loadProps = priority ? { loading: "eager", fetchPriority: "high" } : { loading: "eager" };
   return (
     <span className={cx("logo", `logo--${variant}`, className)}>
       <Image
@@ -20,7 +23,7 @@ export default function Logo({ variant = "wordmark", className, priority = false
         height={v.height}
         alt="NUVOSID TECH"
         className="logo__img logo__img--dark"
-        priority={priority}
+        {...loadProps}
         sizes="(max-width: 768px) 140px, 200px"
       />
       <Image
@@ -30,7 +33,7 @@ export default function Logo({ variant = "wordmark", className, priority = false
         alt=""
         aria-hidden="true"
         className="logo__img logo__img--light"
-        priority={priority}
+        {...loadProps}
         sizes="(max-width: 768px) 140px, 200px"
       />
     </span>

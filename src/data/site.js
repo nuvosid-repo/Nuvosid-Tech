@@ -23,43 +23,33 @@ export const site = {
   ],
 };
 
-// Main navigation — homepage sections use anchors; inner pages are
-// placeholder routes until they are approved for development.
+// Main navigation — every item is its own route.
 export const navLinks = [
-  { label: "Home", href: "/#top", section: "top" },
-  { label: "About", href: "/#about", section: "about" },
-  { label: "Services", href: "/#services", section: "services" },
-  { label: "Products", href: "/#products", section: "products" },
-  { label: "Our Work", href: "/#work", section: "work" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Our Work", href: "/our-work" },
   { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/#contact", section: "contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerColumns = [
   {
     title: "Company",
     links: [
-      { label: "Home", href: "/#top" },
-      { label: "About", href: "/#about" },
-      { label: "Our Work", href: "/#work" },
+      { label: "About", href: "/about" },
+      { label: "Our Work", href: "/our-work" },
       { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Website Development", href: "/#services" },
-      { label: "Web Applications", href: "/#services" },
-      { label: "AI & Automation", href: "/#services" },
-      { label: "Cloud Solutions", href: "/#services" },
-    ],
-  },
-  {
-    title: "Products",
-    links: [
-      { label: "Nuvosid Intelligence Core", href: "/#products" },
-      { label: "Veloce Real-Time Mesh", href: "/#products" },
-      { label: "Krypton Shield", href: "/#products" },
+      { label: "Website Development", href: "/services#website-development" },
+      { label: "Web Applications", href: "/services#web-application-development" },
+      { label: "AI & Automation", href: "/services#ai-automation" },
+      { label: "Cloud Solutions", href: "/services#cloud-solutions" },
     ],
   },
 ];

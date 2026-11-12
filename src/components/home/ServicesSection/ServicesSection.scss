@@ -84,7 +84,7 @@
     }
   }
   &__num {
-    font-size: 0.72rem;
+    font-size: 0.84rem;
     color: var(--text-faint);
     .is-active & {
       color: var(--accent);
@@ -135,6 +135,21 @@
       top: calc(#{$nav-height} + 2rem);
     }
   }
+  &__photo {
+    position: relative;
+    margin: calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) -0.4rem;
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, var(--surface) 100%);
+    }
+  }
+  &__photo-img {
+    object-fit: cover;
+  }
   &__panel-glow {
     position: absolute;
     inset: 0;
@@ -170,12 +185,7 @@
     grid-template-columns: 1fr;
     gap: 1.5rem;
     align-items: center;
-    @include up(sm) {
-      grid-template-columns: 1fr 150px;
-    }
-    @include up(xl) {
-      grid-template-columns: 1fr 180px;
-    }
+
   }
   &__title {
     font-size: clamp(1.6rem, 2.6vw, 2.3rem);
@@ -187,72 +197,8 @@
     line-height: 1.7;
   }
 
-  // Illustration
-  &__visual {
-    position: relative;
-    aspect-ratio: 1;
-    width: 100%;
-    max-width: 180px;
-    justify-self: center;
-    display: grid;
-    place-items: center;
-    @include down(sm) {
-      display: none;
-    }
-  }
-  &__visual-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-    animation: svc-spin 18s linear infinite;
-    &::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      top: 12%;
-      left: 12%;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 14px var(--accent-2);
-    }
-    &--b {
-      inset: 18%;
-      border-style: solid;
-      border-color: var(--border-strong);
-      animation-duration: 11s;
-      animation-direction: reverse;
-      &::after {
-        background: var(--accent);
-        box-shadow: 0 0 14px var(--accent);
-        top: auto;
-        bottom: 4%;
-        left: 50%;
-      }
-    }
-  }
-  &__visual-core {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 44%;
-    aspect-ratio: 1;
-    border-radius: 30%;
-    background: var(--gradient-btn);
-    color: var(--on-accent);
-    box-shadow:
-      0 0 40px color-mix(in srgb, var(--accent) 50%, transparent),
-      inset 0 0 20px rgba(255, 255, 255, 0.35);
-    svg {
-      width: 42%;
-      height: 42%;
-    }
-  }
-
   &__label {
-    font-size: 0.66rem;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--text-faint);
   }
   &__stack {
@@ -280,16 +226,5 @@
     font-size: 1.5rem;
     letter-spacing: -0.02em;
     color: var(--accent-2);
-  }
-}
-
-@keyframes svc-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@include reduced-motion {
-  .services__visual-ring {
-    animation: none;
   }
 }

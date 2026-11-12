@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/animations";
 import { useApp } from "@/context/AppContext";
@@ -12,6 +13,8 @@ import { useApp } from "@/context/AppContext";
  */
 export default function SmoothScroll() {
   const { lenisRef, loaded, scrollTo } = useApp();
+  const pathname = usePathname();
+  const firstRoute = useRef(true);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -52,6 +55,25 @@ export default function SmoothScroll() {
       if (el) window.setTimeout(() => scrollTo(el, { immediate: true }), 50);
     }
   }, [loaded, lenisRef, scrollTo]);
+
+  // Client-side route changes: start the new page at the top (or at its
+  // "#section" when the link carried one) and re-measure ScrollTriggers.
+  useEffect(() => {
+    if (firstRoute.current) {
+      firstRoute.current = false;
+      return;
+    }
+    const lenis = lenisRef.current;
+    const id = window.location.hash.slice(1);
+    lenis?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+    const t = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      const el = id && document.getElementById(id);
+      if (el) scrollTo(el, { offset: -100 });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [pathname, lenisRef, scrollTo]);
 
   return null;
 }

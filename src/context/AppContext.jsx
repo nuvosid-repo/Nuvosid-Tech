@@ -1,18 +1,24 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 const AppContext = createContext(null);
 
 /**
  * App-wide UI state:
- *  - `loaded`: true once the preloader has finished (gates hero intro)
+ *  - `loaded`: true once the app has mounted on the client (gates intro animations)
  *  - `lenisRef`: shared Lenis instance (null on touch / reduced motion)
  *  - `scrollTo`: smooth-scrolls to an element / selector / number
  */
 export function AppProvider({ children }) {
   const [loaded, setLoaded] = useState(false);
   const lenisRef = useRef(null);
+
+  // No preloader: release intro animations on the first frame after hydration.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setLoaded(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const scrollTo = useCallback((target, options = {}) => {
     const el = typeof target === "string" ? document.querySelector(target) : target;

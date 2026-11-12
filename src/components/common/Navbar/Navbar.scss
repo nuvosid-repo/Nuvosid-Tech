@@ -64,11 +64,10 @@
   height: 36px;
   padding: 0 0.95rem;
   border-radius: $radius-pill;
-  font-family: $font-mono;
-  font-size: 0.7rem;
+  font-family: $font-body;
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   overflow: hidden;
   transition:
@@ -172,10 +171,9 @@
     gap: 1rem;
     padding: 1rem 0;
     font-family: $font-display;
-    font-weight: 700;
-    font-size: clamp(2rem, 9vw, 3rem);
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 7vw, 2.25rem);
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--text);
     .mono {

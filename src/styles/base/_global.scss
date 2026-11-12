@@ -3,75 +3,75 @@
 // =============================================================
 // Theme tokens — CSS custom properties
 // Dark is the approved default; light has its own treatment
-// (warm cream, white surfaces, navy type) — not an inversion.
+// (off-white, white surfaces, near-black type) — not an inversion.
 // =============================================================
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #{$charcoal-800};
-  --bg-alt: #{$charcoal-700};
-  --bg-deep: #{$charcoal-900};
-  --surface: #{$forest-800};
-  --surface-2: #{$forest-700};
-  --surface-3: #{$forest-600};
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --bg: #{$ink-900};
+  --bg-alt: #{$ink-850};
+  --bg-deep: #{$ink-950};
+  --surface: #{$ink-800};
+  --surface-2: #{$ink-700};
+  --surface-3: #{$ink-600};
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  --text: #f1f5f3;
-  --text-muted: rgba(225, 236, 231, 0.64);
-  --text-faint: rgba(225, 236, 231, 0.4);
+  --text: #f2f2f2;
+  --text-muted: rgba(255, 255, 255, 0.64);
+  --text-faint: rgba(255, 255, 255, 0.42);
 
-  --accent: #{$emerald-bright};
-  --accent-strong: #{$mint};
-  --accent-soft: rgba(0, 214, 160, 0.12);
-  --accent-2: #{$lime};
+  --accent: #14b88f; // brand emerald — the only colour on a monochrome base
+  --accent-strong: #34cfa7;
+  --accent-soft: rgba(20, 184, 143, 0.1);
+  --accent-2: #{$silver};
   --accent-3: #{$teal};
-  --on-accent: #{$charcoal-900};
+  --on-accent: #050505;
 
-  --gradient-text: linear-gradient(90deg, #{$emerald-bright} 0%, #{$mint} 45%, #{$lime} 100%);
-  --gradient-btn: linear-gradient(100deg, #{$emerald-bright} 0%, #{$mint} 100%);
-  --gradient-glow: radial-gradient(60% 60% at 50% 50%, rgba(0, 214, 160, 0.22) 0%, rgba(0, 214, 160, 0) 70%);
-  --gradient-panel: linear-gradient(140deg, rgba(0, 169, 130, 0.22) 0%, rgba(17, 25, 22, 0) 55%);
+  --gradient-text: linear-gradient(90deg, #14b88f 0%, #3fd0c0 100%);
+  --gradient-btn: linear-gradient(100deg, #14b88f 0%, #2bc4a0 100%);
+  --gradient-glow: radial-gradient(60% 60% at 50% 50%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+  --gradient-panel: linear-gradient(140deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 55%);
 
-  --nav-bg: rgba(10, 15, 13, 0.72);
-  --shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 32px rgba(0, 214, 160, 0.35);
-  --grid-line: rgba(255, 255, 255, 0.035);
+  --nav-bg: rgba(10, 10, 10, 0.78);
+  --shadow-lg: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+  --shadow-glow: 0 8px 20px -10px rgba(20, 184, 143, 0.45);
+  --grid-line: rgba(255, 255, 255, 0.03);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #{$cream-100};
-  --bg-alt: #{$cream-200};
-  --bg-deep: #e8e1d2;
+  --bg: #fafafa;
+  --bg-alt: #f3f3f3;
+  --bg-deep: #e8e8e8;
   --surface: #{$white};
-  --surface-2: #fbf9f4;
-  --surface-3: #f1ede4;
-  --border: rgba(11, 27, 43, 0.09);
-  --border-strong: rgba(11, 27, 43, 0.18);
+  --surface-2: #fafafa;
+  --surface-3: #f0f0f0;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
 
-  --text: #{$navy-900};
-  --text-muted: rgba(11, 27, 43, 0.68);
-  --text-faint: rgba(11, 27, 43, 0.45);
+  --text: #111111;
+  --text-muted: rgba(17, 17, 17, 0.68);
+  --text-faint: rgba(17, 17, 17, 0.46);
 
-  --accent: #{$emerald};
-  --accent-strong: #{$emerald-deep};
-  --accent-soft: rgba(0, 169, 130, 0.1);
-  --accent-2: #{$emerald-deep};
+  --accent: #008f6d;
+  --accent-strong: #00785c;
+  --accent-soft: rgba(0, 143, 109, 0.09);
+  --accent-2: #{$graphite};
   --accent-3: #{$emerald};
   --on-accent: #{$white};
 
-  --gradient-text: linear-gradient(90deg, #{$emerald-deep} 0%, #{$emerald} 55%, #{$teal} 100%);
-  --gradient-btn: linear-gradient(100deg, #{$emerald} 0%, #{$emerald-bright} 100%);
-  --gradient-glow: radial-gradient(60% 60% at 50% 50%, rgba(101, 240, 197, 0.45) 0%, rgba(101, 240, 197, 0) 70%);
-  --gradient-panel: linear-gradient(140deg, rgba(101, 240, 197, 0.35) 0%, rgba(255, 255, 255, 0) 55%);
+  --gradient-text: linear-gradient(90deg, #008f6d 0%, #0e9f9a 100%);
+  --gradient-btn: linear-gradient(100deg, #008f6d 0%, #00a982 100%);
+  --gradient-glow: radial-gradient(60% 60% at 50% 50%, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) 70%);
+  --gradient-panel: linear-gradient(140deg, rgba(0, 143, 109, 0.06) 0%, rgba(255, 255, 255, 0) 55%);
 
-  --nav-bg: rgba(246, 242, 233, 0.78);
-  --shadow-lg: 0 30px 70px -35px rgba(11, 27, 43, 0.28);
-  --shadow-glow: 0 10px 30px -8px rgba(0, 169, 130, 0.45);
-  --grid-line: rgba(11, 27, 43, 0.04);
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --shadow-lg: 0 24px 50px -30px rgba(0, 0, 0, 0.22);
+  --shadow-glow: 0 8px 20px -10px rgba(0, 143, 109, 0.45);
+  --grid-line: rgba(0, 0, 0, 0.04);
 }
 
 // Smooth theme cross-fade (only while toggling — class set by ThemeToggle)

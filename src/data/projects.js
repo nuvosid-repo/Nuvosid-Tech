@@ -12,7 +12,12 @@ export const projects = [
     stack: ["Next.js", "Three.js", "Node.js", "WebSockets"],
     visual: "nexus",
     tone: "accent",
-    href: "/our-work",
+    highlights: [
+      "Live KPI streams rendered in WebGL",
+      "Anomaly detection with alert routing",
+      "Command-centre layout for operations teams",
+    ],
+    href: "/our-work#aura-nexus",
   },
   {
     id: "verdant-pay",
@@ -25,7 +30,12 @@ export const projects = [
     stack: ["React", "Node.js", "MongoDB", "AWS"],
     visual: "pay",
     tone: "accent",
-    href: "/our-work",
+    highlights: [
+      "Real-time transaction flow visualisation",
+      "Treasury and FX analytics",
+      "Security and compliance-first architecture",
+    ],
+    href: "/our-work#verdant-pay",
   },
   {
     id: "synapse-genomic",
@@ -38,6 +48,11 @@ export const projects = [
     stack: ["Python", "Three.js", "React", "Cloud GPU"],
     visual: "genome",
     tone: "lime",
-    href: "/our-work",
+    highlights: [
+      "Interactive 3D molecular clusters",
+      "Pipeline status and sequencing views",
+      "Collaborative annotation for research teams",
+    ],
+    href: "/our-work#synapse-genomic",
   },
 ];

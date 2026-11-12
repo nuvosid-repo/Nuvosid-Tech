@@ -30,8 +30,7 @@
     font-family: $font-mono;
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--text);
   }
   &__newsletter-text {
@@ -114,7 +113,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     @include up(lg) {
-      grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+      grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
     }
   }
   &__about {
@@ -160,9 +159,9 @@
   }
   &__title {
     font-family: $font-mono;
-    font-size: 0.72rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.01em;
     color: var(--accent);
     margin-bottom: 1.1rem;
   }
@@ -205,7 +204,7 @@
       padding-right: 4.5rem; // clear the floating back-to-top button
     }
     font-family: $font-mono;
-    font-size: 0.72rem;
+    font-size: 0.84rem;
     letter-spacing: 0.06em;
     color: var(--text-faint);
     ul {

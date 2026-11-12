@@ -16,7 +16,6 @@ import "./Navbar.scss";
 export default function Navbar() {
   const pathname = usePathname();
   const { lenisRef, loaded } = useApp();
-  const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
   const navRef = useRef(null);
   const menuRef = useRef(null);
@@ -46,23 +45,6 @@ export default function Navbar() {
     },
     { scope: navRef, dependencies: [loaded] }
   );
-
-  // Active section highlighting (IntersectionObserver works with pinned sections)
-  useEffect(() => {
-    if (pathname !== "/") return;
-    const ids = navLinks.filter((l) => l.section).map((l) => l.section);
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [pathname]);
 
   // Mobile menu: lock scroll, Esc to close, animate links
   useEffect(() => {
@@ -94,13 +76,13 @@ export default function Navbar() {
     toggleRef.current?.focus();
   };
 
-  const isActive = (link) => (link.section ? pathname === "/" && active === link.section : pathname === link.href);
+  const isActive = (link) => (link.href === "/" ? pathname === "/" : pathname === link.href || pathname.startsWith(`${link.href}/`));
 
   return (
     <header ref={navRef} className={cx("navbar-c", open && "is-open")}>
       <div className="container">
         <nav className="navbar__inner" aria-label="Primary">
-          <SmartLink href="/#top" className="navbar__brand" aria-label="NUVOSID TECH — home">
+          <SmartLink href="/" className="navbar__brand" aria-label="NUVOSID TECH — home">
             <Logo priority />
           </SmartLink>
 
@@ -122,7 +104,7 @@ export default function Navbar() {
 
           <div className="navbar__actions">
             <ThemeToggle />
-            <Button href="/#contact" size="sm" className="navbar__cta d-none d-sm-inline-flex">
+            <Button href="/contact" size="sm" className="navbar__cta d-none d-sm-inline-flex">
               Let&apos;s Talk
             </Button>
             <button
@@ -165,7 +147,7 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="mobile-menu__footer mobile-menu__item">
-            <Button href="/#contact" onClick={close} magnetic={false}>
+            <Button href="/contact" onClick={close} magnetic={false}>
               Let&apos;s Talk
             </Button>
           </div>

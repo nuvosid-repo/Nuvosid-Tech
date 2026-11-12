@@ -23,7 +23,6 @@
       background: var(--gradient-text);
       transform-origin: top center;
       transform: scaleY(var(--progress));
-      box-shadow: 0 0 12px var(--accent);
     }
     @include up(lg) {
       left: 0;
@@ -104,8 +103,7 @@
     align-items: center;
   }
   &__phase {
-    font-size: 0.62rem;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--text-faint);
     transition: color 0.5s;
     .is-active & {
@@ -144,8 +142,7 @@
   &__output {
     margin-top: auto;
     padding-top: 1rem;
-    font-size: 0.62rem;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--text);
     span {
       color: var(--text-faint);

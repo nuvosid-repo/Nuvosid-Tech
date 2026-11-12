@@ -1,0 +1,102 @@
+@use "styles/abstracts" as *;
+
+.contact {
+  &__channels {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    small {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--text-faint);
+    }
+  }
+  &__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-sm;
+    background: var(--accent-soft);
+    color: var(--accent);
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  &__form {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    &--full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: $radius-sm;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      transition: border-color $dur-fast;
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      &[aria-invalid="true"] {
+        border-color: #ff6b6b;
+      }
+    }
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+  }
+  &__error {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #ff6b6b;
+  }
+  &__submit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.75rem;
+  }
+  &__status {
+    margin: 0;
+    flex: 1 1 240px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+}

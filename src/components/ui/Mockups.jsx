@@ -92,66 +92,12 @@ function Cluster({ seed = 4, n = 240, w = 320, h = 200 }) {
   );
 }
 
-function Radar() {
-  return (
-    <svg viewBox="0 0 200 200" className="mockup__svg mk-radar">
-      {[90, 65, 40, 15].map((r) => (
-        <circle key={r} cx="100" cy="100" r={r} className="mk-ring" />
-      ))}
-      <line x1="100" y1="10" x2="100" y2="190" className="mk-grid" />
-      <line x1="10" y1="100" x2="190" y2="100" className="mk-grid" />
-      <path d="M100,100 L100,10 A90,90 0 0,1 178,55 Z" className="mk-sweep" />
-      {[
-        [140, 60],
-        [70, 130],
-        [120, 150],
-        [55, 70],
-      ].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="4" className={i === 0 ? "mk-node mk-node--lime" : "mk-node mk-node--hot"} />
-      ))}
-    </svg>
-  );
-}
-
 const Kpi = ({ label, value, lime }) => (
   <div className="mk-kpi">
     <small>{label}</small>
     <strong className={lime ? "is-lime" : ""}>{value}</strong>
   </div>
 );
-
-// ---------------- Product mockups ----------------
-export function ProductMockup({ variant }) {
-  if (variant === "mesh")
-    return (
-      <Chrome title="veloce / live-stream" className="mockup--product">
-        <div className="mk-row">
-          <Kpi label="Events" value="Live" />
-          <Kpi label="Channels" value="Multi" />
-        </div>
-        <LineChart seed={7} h={90} />
-      </Chrome>
-    );
-  if (variant === "shield")
-    return (
-      <Chrome title="krypton / monitor" className="mockup--product">
-        <div className="mk-split">
-          <Radar />
-          <div className="mk-list">
-            <span className="is-ok">Access audit</span>
-            <span className="is-ok">TLS check</span>
-            <span className="is-warn">Review</span>
-          </div>
-        </div>
-      </Chrome>
-    );
-  return (
-    <Chrome title="core / model-graph" className="mockup--product">
-      <NetworkGraph seed={3} nodes={14} h={110} />
-      <Bars seed={5} n={14} />
-    </Chrome>
-  );
-}
 
 // ---------------- Project visuals (portfolio) ----------------
 export function ProjectVisual({ variant }) {

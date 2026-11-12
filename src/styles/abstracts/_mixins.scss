@@ -46,9 +46,8 @@
   font-family: $font-display;
   font-weight: 700;
   font-size: $size;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 @mixin surface {

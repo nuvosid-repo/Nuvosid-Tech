@@ -1,19 +1,17 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
 import { themeInitScript } from "@/hooks/useTheme";
 import { site } from "@/data/site";
 import SmoothScroll from "@/components/common/SmoothScroll/SmoothScroll";
-import Preloader from "@/components/common/Preloader/Preloader";
 import ScrollProgress from "@/components/common/ScrollProgress/ScrollProgress";
-import CustomCursor from "@/components/common/CustomCursor/CustomCursor";
 import Navbar from "@/components/common/Navbar/Navbar";
 import Footer from "@/components/common/Footer/Footer";
 import BackToTop from "@/components/common/BackToTop/BackToTop";
 import "./globals.scss";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+// Corporate type pairing: Plus Jakarta Sans (headings) + Inter (UI & body).
+const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400", "500", "600"] });
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -52,8 +50,8 @@ export const metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f0d" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f2e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -64,7 +62,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-theme="dark"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -76,9 +74,7 @@ export default function RootLayout({ children }) {
             Skip to content
           </a>
           <SmoothScroll />
-          <Preloader />
           <ScrollProgress />
-          <CustomCursor />
           <Navbar />
           <main id="main" tabIndex={-1}>
             {children}

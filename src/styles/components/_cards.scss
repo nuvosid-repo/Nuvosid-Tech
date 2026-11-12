@@ -1,6 +1,6 @@
 @use "../abstracts" as *;
 
-// Base surface used by stat tiles, products, process steps, etc.
+// Base surface used by stat tiles, process steps, etc.
 .surface {
   @include surface;
   position: relative;
@@ -18,7 +18,7 @@
   }
 }
 
-// Small chips/tags ("React", "WebGL", "Core stack")
+// Small chips/tags ("React", "Node.js", "Core stack")
 .chip {
   display: inline-flex;
   align-items: center;
@@ -27,11 +27,11 @@
   border-radius: $radius-sm;
   background: var(--surface-3);
   border: 1px solid var(--border);
-  font-family: $font-mono;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-family: $font-body;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .tag {
@@ -39,11 +39,10 @@
   align-items: center;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
-  font-family: $font-mono;
-  font-size: 0.66rem;
+  font-family: $font-body;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--accent);
   background: var(--accent-soft);
 

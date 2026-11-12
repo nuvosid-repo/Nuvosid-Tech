@@ -5,7 +5,8 @@
 // breakpoints, spacing and motion.
 // =============================================================
 
-// Brand palette (do not add new hues — use shades of these)
+// Brand palette — emerald is the brand accent; $silver/$graphite (below) is the
+// secondary accent. Avoid adding further hues.
 $emerald: #00a982; // Primary Emerald
 $emerald-bright: #00d6a0; // Bright Emerald
 $mint: #65f0c5;
@@ -13,22 +14,29 @@ $teal: #20d6b5;
 $lime: #c7f36b;
 $emerald-deep: #00876a; // shade of $emerald — used for light-mode text contrast
 
-// Neutrals
-$charcoal-900: #070b0a;
-$charcoal-800: #0a0f0d;
-$charcoal-700: #0e1513;
-$forest-800: #111916;
-$forest-700: #16201c;
-$forest-600: #1c2823;
-$navy-900: #0b1b2b;
+// Neutrals — dark theme "ink" scale: pure black → graphite. No blue tint;
+// depth comes from small steps in lightness + hairline borders.
+$ink-950: #050505; // deepest panels (CTA)
+$ink-900: #0a0a0a; // page background
+$ink-850: #111111; // alternate section background
+$ink-800: #161616; // card surface
+$ink-700: #1d1d1d; // raised surface
+$ink-600: #282828; // chips / inputs
+
+// Secondary accent — neutral silver/graphite (premium monochrome, no blue)
+$silver: #d4d4d4;
+$graphite: #3f3f3f;
 $cream-100: #f6f2e9;
 $cream-200: #efe9dc;
 $white: #ffffff;
 
 // Typography
-$font-display: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+$font-display: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
 $font-body: var(--font-body), "Inter", system-ui, sans-serif;
-$font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+// UI labels use the body face (no monospace "terminal" look). Code-style mockups
+// can still opt into $font-code.
+$font-mono: var(--font-body), "Inter", system-ui, sans-serif;
+$font-code: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
 // Breakpoints (mirror Bootstrap 5)
 $breakpoints: (

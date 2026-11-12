@@ -1,0 +1,118 @@
+@use "styles/abstracts" as *;
+
+.team {
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: 1fr;
+    @include up(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include up(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    overflow: hidden;
+    padding: 0.6rem;
+  }
+
+  &__photo {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    border-radius: calc(#{$radius-lg} - 0.4rem);
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(80% 70% at 30% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--surface-2), var(--bg-deep));
+    .is-lime & {
+      background:
+        radial-gradient(80% 70% at 70% 20%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+        linear-gradient(160deg, var(--surface-2), var(--bg-deep));
+    }
+  }
+  &__img {
+    object-fit: cover;
+    transition: transform 0.9s $ease-out;
+  }
+  &__card {
+    @include hover {
+      .team__img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__monogram {
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    letter-spacing: -0.04em;
+    @include gradient-text;
+    opacity: 0.9;
+  }
+
+  &__social {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    transition:
+      background $dur-fast,
+      color $dur-fast;
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+    @include hover {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+
+  &__body {
+    padding: 1.1rem 0.75rem 0.9rem;
+  }
+  &__name {
+    font-size: 1.15rem;
+  }
+  &__role {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    color: var(--accent);
+    .is-lime & {
+      color: var(--accent-2);
+    }
+  }
+  &__bio {
+    margin: 0.75rem 0 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    p {
+      margin: 0;
+    }
+  }
+}

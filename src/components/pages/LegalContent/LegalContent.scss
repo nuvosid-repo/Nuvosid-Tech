@@ -1,0 +1,54 @@
+@use "styles/abstracts" as *;
+
+.legal {
+  &__toc {
+    @include up(lg) {
+      position: sticky;
+      top: calc(#{$nav-height} + 2rem);
+    }
+    ol {
+      display: grid;
+      gap: 0.6rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+  }
+
+  &__notice {
+    padding: 0.85rem 1rem;
+    border-radius: $radius-sm;
+    border: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+    background: var(--accent-soft);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  &__updated {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  &__section {
+    margin-top: 2.75rem;
+    scroll-margin-top: calc(#{$nav-height} + 1rem);
+    h2 {
+      font-size: clamp(1.3rem, 2vw, 1.6rem);
+      margin-bottom: 1rem;
+    }
+    p,
+    li {
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    ul {
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+  }
+}

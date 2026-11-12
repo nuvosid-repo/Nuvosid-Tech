@@ -1,66 +1,79 @@
 "use client";
 
 import { useRef } from "react";
-import dynamic from "next/dynamic";
-import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/animations";
-import RevealText from "@/components/animations/RevealText";
+import Image from "next/image";
+import { gsap, MQ, useGSAP } from "@/lib/animations";
+import { serviceImages } from "@/data/images";
+import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 import "./InnovationSection.scss";
 
-const InnovationScene = dynamic(() => import("@/components/three/InnovationScene"), { ssr: false });
+const POINTS = [
+  { icon: "brain", title: "Applied AI", text: "Assistants, document workflows and predictive models built into real products." },
+  { icon: "zap", title: "Real-time systems", text: "Live dashboards, collaboration and event-driven platforms." },
+  { icon: "shield", title: "Secure by design", text: "Access control, audits and compliance considered from day one." },
+];
 
+/** R&D section — photo + capability points (replaces the former 3D scene). */
 export default function InnovationSection() {
   const root = useRef(null);
-  const progressRef = useRef(0.5);
+  const photo = serviceImages["ai-automation"];
 
   useGSAP(
     () => {
-      const st = ScrollTrigger.create({
-        trigger: root.current,
-        start: "top bottom",
-        end: "bottom top",
-        onUpdate: (self) => (progressRef.current = self.progress),
-      });
       const mm = gsap.matchMedia();
       mm.add(`${MQ.desktop} and ${MQ.motion}`, () => {
         gsap.fromTo(
-          ".innovation__content",
-          { yPercent: 12 },
-          { yPercent: -12, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
-        );
-        gsap.fromTo(
-          ".innovation__halo",
-          { scale: 0.6, autoAlpha: 0.3 },
-          { scale: 1.15, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "center center", scrub: true } }
+          ".innovation__img",
+          { yPercent: -6, scale: 1.12 },
+          { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } }
         );
       });
-      return () => {
-        st.kill();
-        mm.revert();
-      };
+      return () => mm.revert();
     },
     { scope: root }
   );
 
   return (
-    <section ref={root} className="innovation" aria-labelledby="innovation-title">
-      <div className="innovation__halo" aria-hidden="true" />
-      <InnovationScene className="innovation__canvas" progressRef={progressRef} />
-      <div className="container innovation__content">
-        <p className="eyebrow eyebrow--pill">Research &amp; Development</p>
-        <RevealText
-          id="innovation-title"
-          className="display-lg innovation__title"
-          segments={[{ text: "Imagination meets", break: true }, { text: "engineering.", highlight: true }]}
-        />
-        <FadeIn as="p" className="lead-c innovation__lead" delay={0.2}>
-          We prototype with emerging technology — real-time 3D, AI and immersive interfaces — and engineer the ideas that
-          prove themselves into reliable, production-grade products.
-        </FadeIn>
-        <FadeIn delay={0.35} className="innovation__cta">
-          <Button href="/#contact">Start a Project</Button>
-        </FadeIn>
+    <section ref={root} className="innovation section" aria-labelledby="innovation-title">
+      <div className="container">
+        <div className="row g-5 align-items-center">
+          <div className="col-lg-6">
+            <FadeIn className="innovation__media">
+              <Image src={photo.src} alt={photo.alt} fill placeholder="blur" sizes="(max-width: 991px) 100vw, 50vw" className="innovation__img" />
+            </FadeIn>
+          </div>
+          <div className="col-lg-6">
+            <SectionHeading
+              id="innovation-title"
+              eyebrow="Research & Development"
+              size="md"
+              segments={[{ text: "Emerging technology," }, { text: "production-ready.", highlight: true }]}
+            />
+            <FadeIn as="p" className="lead-c mt-4">
+              We prototype with AI, real-time data and modern interfaces — and engineer the ideas that prove themselves
+              into reliable, maintainable products.
+            </FadeIn>
+            <FadeIn as="ul" className="innovation__points" stagger={0.08}>
+              {POINTS.map((p) => (
+                <li key={p.title}>
+                  <span className="innovation__icon">
+                    <Icon name={p.icon} />
+                  </span>
+                  <div>
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                  </div>
+                </li>
+              ))}
+            </FadeIn>
+            <FadeIn className="mt-4">
+              <Button href="/contact">Discuss your idea</Button>
+            </FadeIn>
+          </div>
+        </div>
       </div>
     </section>
   );

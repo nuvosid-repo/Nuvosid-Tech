@@ -2,7 +2,9 @@
 
 import { useCallback, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations";
+import Image from "next/image";
 import { services } from "@/data/services";
+import { serviceImages } from "@/data/images";
 import { cx } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
@@ -27,7 +29,6 @@ export default function ServicesSection() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.fromTo(panel.current.querySelectorAll("[data-anim]"), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.05 })
-        .fromTo(".services__visual-core", { scale: 0.6, rotate: -25, autoAlpha: 0 }, { scale: 1, rotate: 0, autoAlpha: 1, duration: 1 }, 0)
         .fromTo(".services__panel-glow", { autoAlpha: 0.2 }, { autoAlpha: 1, duration: 1.2 }, 0);
     },
     { scope: root, dependencies: [active] }
@@ -109,6 +110,17 @@ export default function ServicesSection() {
                 className="services__panel surface"
               >
                 <div className="services__panel-glow" aria-hidden="true" />
+                <figure className="services__photo" data-anim>
+                  <Image
+                    key={s.id}
+                    src={serviceImages[s.id].src}
+                    alt={serviceImages[s.id].alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(max-width: 991px) 100vw, 45vw"
+                    className="services__photo-img"
+                  />
+                </figure>
                 <div className="services__panel-top" data-anim>
                   <span className="tag">Service {String(active + 1).padStart(2, "0")}</span>
                   <span className="services__panel-icon">
@@ -124,13 +136,6 @@ export default function ServicesSection() {
                     <p className="services__desc" data-anim>
                       {s.summary}
                     </p>
-                  </div>
-                  <div className="services__visual" aria-hidden="true">
-                    <div className="services__visual-ring" />
-                    <div className="services__visual-ring services__visual-ring--b" />
-                    <div className="services__visual-core">
-                      <Icon name={s.icon} />
-                    </div>
                   </div>
                 </div>
 
@@ -150,7 +155,7 @@ export default function ServicesSection() {
                     <p className="services__label mono">{s.metric.label}</p>
                     <p className="services__metric">{s.metric.value}</p>
                   </div>
-                  <Button href="/services" size="sm">
+                  <Button href={`/services#${s.id}`} size="sm">
                     Explore Service
                   </Button>
                 </div>
