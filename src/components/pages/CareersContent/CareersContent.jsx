@@ -1,13 +1,9 @@
 import { hiringSteps, openings, perks } from "@/data/careers";
-import { site } from "@/data/site";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
-import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
+import ApplyDialog, { ApplyButton, GENERAL } from "./ApplyDialog";
 import "./CareersContent.scss";
-
-const applyHref = (role) =>
-  `mailto:${site.contact.email}?subject=${encodeURIComponent(`Application — ${role}`)}`;
 
 export default function CareersContent() {
   return (
@@ -65,9 +61,9 @@ export default function CareersContent() {
                   <li>{r.type}</li>
                   <li>{r.location}</li>
                 </ul>
-                <Button href={applyHref(r.title)} size="sm" magnetic={false}>
+                <ApplyButton role={r.title} className="btn-c btn-c--primary btn-c--sm">
                   Apply Now
-                </Button>
+                </ApplyButton>
               </li>
             ))}
           </FadeIn>
@@ -92,12 +88,14 @@ export default function CareersContent() {
             ))}
           </FadeIn>
           <FadeIn className="careers-steps__cta">
-            <Button href={applyHref("General application")} icon="send">
+            <ApplyButton role={GENERAL} icon="send" className="btn-c btn-c--primary">
               Send Your CV
-            </Button>
+            </ApplyButton>
           </FadeIn>
         </div>
       </section>
+
+      <ApplyDialog />
     </>
   );
 }

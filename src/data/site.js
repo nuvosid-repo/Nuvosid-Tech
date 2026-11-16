@@ -11,9 +11,9 @@ export const site = {
     "NUVOSID TECH transforms ambitious ideas into powerful digital experiences through innovative technology, creative thinking and intelligent solutions.",
   url: "https://www.nuvosidtech.com", // placeholder
   contact: {
-    email: "hello@nuvosidtech.com", // placeholder
-    phone: "+00 000 000 0000", // placeholder
-    location: "Office address — to be confirmed", // placeholder
+    email: "nuvosid.tech@gmail.com",
+    phones: ["+91 88244 70143", "+91 96362 12273"],
+    location: "421–425 S.M. Lodha Complex, Near Court Circle, Udaipur\u00a0–\u00a0313001, Rajasthan, India",
   },
   social: [
     { label: "LinkedIn", icon: "linkedin", href: "#" },

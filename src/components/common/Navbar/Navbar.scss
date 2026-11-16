@@ -38,6 +38,12 @@
 }
 
 .navbar__brand {
+  .logo__img {
+    height: 52px;
+    @include down(sm) {
+      height: 42px;
+    }
+  }
   display: inline-flex;
   border-radius: $radius-sm;
 }

@@ -37,6 +37,12 @@
     }
   }
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+    pointer-events: none;
+  }
+
   &--sm {
     --btn-h: 42px;
     padding: 0 1.15rem;

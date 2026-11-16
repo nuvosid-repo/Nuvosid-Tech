@@ -68,7 +68,9 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
+      {/* Browser extensions (e.g. ColorZilla's `cz-shortcut-listen`, Grammarly) add attributes to
+          <body> before React hydrates. This only ignores attribute diffs on <body> itself. */}
+      <body suppressHydrationWarning>
         <AppProvider>
           <a href="#main" className="skip-link">
             Skip to content

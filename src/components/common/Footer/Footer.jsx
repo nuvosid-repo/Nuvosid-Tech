@@ -6,9 +6,9 @@ import { footerColumns, legalLinks, site } from "@/data/site";
 import SmartLink from "@/components/ui/SmartLink";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/common/Logo/Logo";
+import { composeMail, newTab } from "@/lib/utils";
+import { validateNewsletter } from "@/lib/forms";
 import "./Footer.scss";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Footer() {
   const ref = useRef(null);
@@ -40,15 +40,29 @@ export default function Footer() {
     { scope: ref }
   );
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (!EMAIL_RE.test(email.trim())) {
-      setStatus({ type: "error", message: "Please enter a valid email address." });
-      return;
+    if (status.type === "sending") return;
+    const honeypot = e.currentTarget.website?.value || "";
+    try {
+      const { errors } = validateNewsletter({ email });
+      if (errors.email) {
+        setStatus({ type: "error", message: errors.email });
+        return;
+      }
+      setStatus({ type: "sending", message: "Subscribing…" });
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, website: honeypot }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.errors?.email || json.error || "Something went wrong.");
+      setStatus({ type: "success", message: "Thanks — you're on the list. We'll be in touch soon." });
+      setEmail("");
+    } catch (err) {
+      setStatus({ type: "error", message: `${err.message} Please try again.` });
     }
-    // TODO: connect to the newsletter provider / API route.
-    setStatus({ type: "success", message: "Thanks — you're on the list. We'll be in touch soon." });
-    setEmail("");
   };
 
   const year = new Date().getFullYear();
@@ -73,6 +87,15 @@ export default function Footer() {
               <p className="footer__newsletter-text">
                 Occasional insights on engineering, design and emerging technology. No spam.
               </p>
+              {/* Honeypot — hidden from people, catches bots */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="footer__hp"
+              />
               <div className="footer__field">
                 <input
                   id="newsletter-email"
@@ -86,7 +109,7 @@ export default function Footer() {
                   aria-describedby="newsletter-status"
                   required
                 />
-                <button type="submit" aria-label="Subscribe">
+                <button type="submit" aria-label="Subscribe" disabled={status.type === "sending"}>
                   <Icon name="arrow-right" />
                 </button>
               </div>
@@ -99,7 +122,7 @@ export default function Footer() {
 
         <div className="footer__grid">
           <div className="footer__col footer__about">
-            <Logo />
+            <Logo variant="full" />
             <p>{site.description}</p>
             <ul className="footer__social" aria-label="Social media">
               {site.social.map((s) => (
@@ -140,15 +163,19 @@ export default function Footer() {
             <ul className="footer__contact">
               <li>
                 <Icon name="mail" />
-                <a href={`mailto:${site.contact.email}`} className="link-underline">
+                <a href={composeMail(site.contact.email)} {...newTab} className="link-underline">
                   {site.contact.email}
                 </a>
               </li>
               <li>
                 <Icon name="phone" />
-                <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="link-underline">
-                  {site.contact.phone}
-                </a>
+                <span className="footer__phones">
+                  {site.contact.phones.map((p) => (
+                    <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="link-underline">
+                      {p}
+                    </a>
+                  ))}
+                </span>
               </li>
               <li>
                 <Icon name="pin" />

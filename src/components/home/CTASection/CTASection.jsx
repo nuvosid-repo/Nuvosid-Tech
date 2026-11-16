@@ -4,6 +4,7 @@ import { images } from "@/data/images";
 import RevealText from "@/components/animations/RevealText";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
+import { composeMail, newTab } from "@/lib/utils";
 import "./CTASection.scss";
 
 /** Closing call-to-action: photo-backed panel with clear next steps. */
@@ -35,7 +36,7 @@ export default function CTASection() {
               <Button href="/contact" icon="arrow-right">
                 Start a project
               </Button>
-              <Button href={`mailto:${site.contact.email}`} variant="ghost" icon="mail">
+              <Button href={composeMail(site.contact.email)} {...newTab} variant="ghost" icon="mail">
                 {site.contact.email}
               </Button>
             </FadeIn>

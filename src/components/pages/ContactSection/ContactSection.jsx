@@ -5,10 +5,10 @@ import { services } from "@/data/services";
 import { site } from "@/data/site";
 import FadeIn from "@/components/animations/FadeIn";
 import Icon from "@/components/ui/Icon";
+import { composeMail, cx, newTab } from "@/lib/utils";
+import { BUDGETS, validateContact } from "@/lib/forms";
 import "./ContactSection.scss";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const BUDGETS = ["Not sure yet", "Under $5k", "$5k – $15k", "$15k – $50k", "$50k+"];
 function FieldError({ name, errors }) {
   return errors[name] ? (
     <p id={`contact-${name}-error`} className="contact__error">
@@ -18,11 +18,13 @@ function FieldError({ name, errors }) {
 }
 
 const noop = () => () => {};
-const EMPTY = { name: "", email: "", company: "", service: null, budget: BUDGETS[0], message: "" };
+const EMPTY = { name: "", email: "", phone: "", company: "", service: null, budget: BUDGETS[0], message: "", website: "" };
 
 export default function ContactSection() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
+  // idle | sending | sent | error
+  const [state, setState] = useState("idle");
   const [status, setStatus] = useState("");
 
   // Pre-select a service when arriving from /contact?service=<id>
@@ -37,34 +39,40 @@ export default function ContactSection() {
     if (errors[name]) setErrors((er) => ({ ...er, [name]: undefined }));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const next = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!EMAIL_RE.test(form.email.trim())) next.email = "Please enter a valid email address.";
-    if (form.message.trim().length < 10) next.message = "Tell us a little more (at least 10 characters).";
+    if (state === "sending") return;
+    const { errors: next } = validateContact(values);
     setErrors(next);
     if (Object.keys(next).length) {
+      setState("idle");
       setStatus("");
       return;
     }
 
-    // TODO: replace with an API route / form provider. For now the enquiry
-    // opens the visitor's email client, pre-filled.
-    const subject = `New project enquiry — ${values.service || "General"}`;
-    const body = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      form.company && `Company: ${form.company}`,
-      `Service: ${values.service || "Not specified"}`,
-      `Budget: ${form.budget}`,
-      "",
-      form.message,
-    ]
-      .filter((l) => l !== false && l !== "")
-      .join("\n");
-    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("Your email app should open with the enquiry ready to send. Prefer to write directly? Use the address on the left.");
+    setState("sending");
+    setStatus("Sending your enquiry…");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setState("sent");
+        setStatus("");
+        setForm(EMPTY);
+        return;
+      }
+      if (json.errors) setErrors(json.errors);
+      throw new Error(json.error || "Please check the highlighted fields.");
+    } catch (err) {
+      setState("error");
+      setStatus(
+        `${err.message || "Something went wrong."} You can also email us directly at ${site.contact.email}.`
+      );
+    }
   };
 
   const field = (name) => ({
@@ -94,7 +102,7 @@ export default function ContactSection() {
                   </span>
                   <span>
                     <small className="mono">Email</small>
-                    <a href={`mailto:${site.contact.email}`} className="link-underline">
+                    <a href={composeMail(site.contact.email)} {...newTab} className="link-underline">
                       {site.contact.email}
                     </a>
                   </span>
@@ -105,9 +113,11 @@ export default function ContactSection() {
                   </span>
                   <span>
                     <small className="mono">Phone</small>
-                    <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="link-underline">
-                      {site.contact.phone}
-                    </a>
+                    {site.contact.phones.map((p) => (
+                      <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="link-underline">
+                        {p}
+                      </a>
+                    ))}
                   </span>
                 </li>
                 <li>
@@ -125,7 +135,28 @@ export default function ContactSection() {
 
           <div className="col-lg-7">
             <FadeIn delay={0.1}>
-              <form className="contact__form surface" onSubmit={onSubmit} noValidate>
+              {state === "sent" ? (
+                <div className="contact__form contact__done surface" role="status">
+                  <span className="contact__done-icon">
+                    <Icon name="check" />
+                  </span>
+                  <h3>Thank you — your enquiry is in.</h3>
+                  <p>
+                    We&apos;ve received your details and will get back to you within one business day. Need something
+                    sooner? Call us on <span style={{ whiteSpace: "nowrap" }}>{site.contact.phones[0]}</span>.
+                  </p>
+                  <button type="button" className="btn-c btn-c--ghost" onClick={() => setState("idle")}>
+                    <span>Send another enquiry</span>
+                    <Icon name="arrow-right" />
+                  </button>
+                </div>
+              ) : (
+              <form className="contact__form surface" onSubmit={onSubmit} noValidate aria-busy={state === "sending"}>
+                {/* Honeypot — hidden from people, catches bots */}
+                <div className="contact__hp" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input type="text" tabIndex={-1} autoComplete="off" {...field("website")} />
+                </div>
                 <div className="contact__grid">
                   <div className="contact__field">
                     <label htmlFor="contact-name">Full name *</label>
@@ -136,6 +167,11 @@ export default function ContactSection() {
                     <label htmlFor="contact-email">Work email *</label>
                     <input type="email" inputMode="email" autoComplete="email" required {...field("email")} />
                     <FieldError name="email" errors={errors} />
+                  </div>
+                  <div className="contact__field">
+                    <label htmlFor="contact-phone">Phone</label>
+                    <input type="tel" inputMode="tel" autoComplete="tel" {...field("phone")} />
+                    <FieldError name="phone" errors={errors} />
                   </div>
                   <div className="contact__field">
                     <label htmlFor="contact-company">Company</label>
@@ -152,7 +188,7 @@ export default function ContactSection() {
                       ))}
                     </select>
                   </div>
-                  <div className="contact__field contact__field--full">
+                  <div className="contact__field">
                     <label htmlFor="contact-budget">Estimated budget</label>
                     <select {...field("budget")}>
                       {BUDGETS.map((b) => (
@@ -167,15 +203,16 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <div className="contact__submit">
-                  <button type="submit" className="btn-c btn-c--primary">
-                    <span>Send Enquiry</span>
+                  <button type="submit" className="btn-c btn-c--primary" disabled={state === "sending"}>
+                    <span>{state === "sending" ? "Sending…" : "Send Enquiry"}</span>
                     <Icon name="send" />
                   </button>
-                  <p className="contact__status" role="status" aria-live="polite">
+                  <p className={cx("contact__status", state === "error" && "is-error")} role="status" aria-live="polite">
                     {status}
                   </p>
                 </div>
               </form>
+              )}
             </FadeIn>
           </div>
         </div>

@@ -1,5 +1,5 @@
 // ⚠️ PLACEHOLDER OPENINGS — replace with real, approved roles before launch.
-// Applications currently open the visitor's email client (see site.contact.email).
+// Applications are submitted via the form on /careers and emailed by /api/careers.
 export const perks = [
   { icon: "rocket", title: "Ship real products", text: "Work on production platforms, not slide decks — your code reaches real users." },
   { icon: "sparkles", title: "Learn emerging tech", text: "AI, real-time 3D and cloud-native engineering are part of everyday work." },

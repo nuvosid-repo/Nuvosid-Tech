@@ -51,9 +51,11 @@
       border-color: var(--accent);
     }
     input {
+      --autofill-bg: var(--surface-3);
       flex: 1;
       min-width: 0;
       padding: 0 0.85rem;
+      border-radius: $radius-sm;
       border: 0;
       background: transparent;
       color: var(--text);
@@ -99,6 +101,13 @@
     &.is-success {
       color: var(--accent);
     }
+  }
+  &__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   &__grid {
@@ -188,6 +197,13 @@
       margin-top: 0.25rem;
       flex-shrink: 0;
       color: var(--accent);
+    }
+  }
+  &__phones {
+    display: grid;
+    gap: 0.3rem;
+    a {
+      width: fit-content;
     }
   }
 

@@ -2,13 +2,12 @@ import Image from "next/image";
 import { cx } from "@/lib/utils";
 import "./Logo.scss";
 
-// Official NUVOSID TECH logo, keyed to transparent PNGs from the supplied artwork.
-// Two colour versions: white wordmark for dark mode, navy wordmark for light mode.
-// The visible version is switched in CSS via [data-theme], so there is no hydration flicker.
-const VARIANTS = {
-  wordmark: { width: 744, height: 172, dark: "/images/logo-wordmark-dark.png", light: "/images/logo-wordmark-light.png" },
-  full: { width: 744, height: 222, dark: "/images/logo-full-dark.png", light: "/images/logo-full-light.png" },
-};
+// Official NUVOSID TECHNOLOGY logo, keyed to transparent PNGs from the supplied artwork.
+// Dark mode uses the original white lettering; light mode swaps white for near-black
+// (the green TECHNOLOGY gradient is unchanged). The visible version is switched in CSS
+// via [data-theme], so there is no hydration flicker. `variant` only changes the size.
+const LOGO = { width: 1187, height: 447, dark: "/images/logo-nuvosid-dark.png", light: "/images/logo-nuvosid-light.png" };
+const VARIANTS = { wordmark: LOGO, full: LOGO };
 
 export default function Logo({ variant = "wordmark", className, priority = false }) {
   const v = VARIANTS[variant] || VARIANTS.wordmark;
@@ -21,10 +20,10 @@ export default function Logo({ variant = "wordmark", className, priority = false
         src={v.dark}
         width={v.width}
         height={v.height}
-        alt="NUVOSID TECH"
+        alt="NUVOSID Technology"
         className="logo__img logo__img--dark"
         {...loadProps}
-        sizes="(max-width: 768px) 140px, 200px"
+        sizes="(max-width: 768px) 120px, 240px"
       />
       <Image
         src={v.light}
@@ -34,7 +33,7 @@ export default function Logo({ variant = "wordmark", className, priority = false
         aria-hidden="true"
         className="logo__img logo__img--light"
         {...loadProps}
-        sizes="(max-width: 768px) 140px, 200px"
+        sizes="(max-width: 768px) 120px, 240px"
       />
     </span>
   );
