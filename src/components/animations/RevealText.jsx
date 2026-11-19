@@ -53,7 +53,7 @@ export default function RevealText({
             duration: 1.1,
             stagger,
             ease: "expo.out",
-            scrollTrigger: { trigger: ref.current, start, once: true },
+            scrollTrigger: { trigger: ref.current, start, toggleActions: "play none none none" },
           });
         }
       });

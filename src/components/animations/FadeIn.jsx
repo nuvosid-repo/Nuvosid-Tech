@@ -37,7 +37,7 @@ export default function FadeIn({
             stagger: stagger || 0,
             ease: "power3.out",
             clearProps: "transform", // let CSS hover transforms work afterwards
-            scrollTrigger: { trigger: el, start, once: true },
+            scrollTrigger: { trigger: el, start, toggleActions: "play none none none" },
           }
         );
       });

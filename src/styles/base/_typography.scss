@@ -18,13 +18,14 @@ h6 {
   font-family: $font-display;
   font-weight: 700;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.15;
 }
 
 // Display scale — confident but restrained (corporate, not poster-sized)
 .display-xl {
   @include display(clamp(2.5rem, 5.4vw, 4.75rem));
+  line-height: 1.04;
 }
 .display-lg {
   @include display(clamp(2.1rem, 4vw, 3.5rem));
@@ -92,7 +93,7 @@ h6 {
   }
 }
 
-// Small UI label (formerly monospace) — tabular numbers keep counters steady
+// Small UI label — tabular numbers keep counters steady
 .mono {
   font-family: $font-mono;
   letter-spacing: 0.02em;

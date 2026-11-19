@@ -27,7 +27,12 @@ export const MQ = {
   reduce: "(prefers-reduced-motion: reduce)",
 };
 
-// Default ScrollTrigger start for section reveals
+// Default ScrollTrigger start for section reveals.
+// One-shot reveals use toggleActions "play none none none" instead of `once: true`:
+// a `once` trigger kills itself, and when that happens while ScrollTrigger is
+// refreshing other triggers (e.g. a new one is created after the page has been
+// scrolled, or after a client-side navigation) GSAP 3.15 reads a removed entry and
+// throws "Cannot read properties of undefined (reading 'end')".
 export const REVEAL_START = "top 82%";
 
 /** Fade + rise a set of elements when `trigger` enters the viewport. */
@@ -42,7 +47,7 @@ export function revealOnScroll(targets, { trigger, stagger = 0.08, y = 40, start
       stagger,
       delay,
       ease: EASE.out,
-      scrollTrigger: { trigger: trigger || targets, start, once: true },
+      scrollTrigger: { trigger: trigger || targets, start, toggleActions: "play none none none" },
     }
   );
 }
@@ -54,7 +59,7 @@ export function countUp(el, value, { decimals = 0, duration = 1.8, trigger, pref
     v: value,
     duration,
     ease: "power2.out",
-    scrollTrigger: trigger ? { trigger, start: REVEAL_START, once: true } : undefined,
+    scrollTrigger: trigger ? { trigger, start: REVEAL_START, toggleActions: "play none none none" } : undefined,
     onUpdate: () => {
       el.textContent = `${prefix}${obj.v.toFixed(decimals)}${suffix}`;
     },

@@ -25,14 +25,14 @@ export default function Footer() {
           duration: 1.1,
           stagger: 0.1,
           ease: "expo.out",
-          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+          scrollTrigger: { trigger: ref.current, start: "top 85%", toggleActions: "play none none none" },
         });
         gsap.from(".footer__col, .footer__newsletter", {
           y: 40,
           autoAlpha: 0,
           duration: 1,
           stagger: 0.07,
-          scrollTrigger: { trigger: ".footer__grid", start: "top 92%", once: true },
+          scrollTrigger: { trigger: ".footer__grid", start: "top 92%", toggleActions: "play none none none" },
         });
       });
       return () => mm.revert();

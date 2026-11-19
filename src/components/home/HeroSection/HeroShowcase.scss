@@ -84,7 +84,7 @@ $ed-text: #d4d4d4;
   }
 }
 .sc-tab__file {
-  font-family: $font-code;
+  font-family: $font-body;
   font-size: 0.78rem;
   @include down(md) {
     display: none;
@@ -125,7 +125,7 @@ $ed-text: #d4d4d4;
   padding: 1.4rem 0 1.6rem;
   background: $ed-bg;
   color: $ed-text;
-  font-family: $font-code;
+  font-family: $font-body;
   font-size: 0.84rem;
   line-height: 1.9;
   overflow-x: auto;
@@ -308,7 +308,7 @@ $ed-text: #d4d4d4;
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .sc-web__cta {
   display: inline-block;
@@ -507,7 +507,7 @@ $ed-text: #d4d4d4;
     padding: 0.12rem 0.45rem;
     border-radius: 6px;
     border: 1px solid var(--border-strong);
-    font-family: $font-code;
+    font-family: $font-body;
     font-size: 0.66rem;
     color: var(--text-muted);
   }
@@ -584,7 +584,7 @@ $ed-text: #d4d4d4;
 }
 .sc-pipe__time {
   margin-left: auto;
-  font-family: $font-code;
+  font-family: $font-body;
   font-size: 0.74rem;
   color: var(--text-faint);
 }

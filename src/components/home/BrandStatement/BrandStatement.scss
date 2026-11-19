@@ -5,7 +5,7 @@
 
   &__title {
     font-size: clamp(2.4rem, 5.4vw, 5rem);
-    line-height: 1;
+    line-height: 1.08;
     // Highlighted line gets an animated underline
     .text-gradient {
       padding-bottom: 0.05em;

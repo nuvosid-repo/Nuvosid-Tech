@@ -1,4 +1,4 @@
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { AppProvider } from "@/context/AppContext";
 import { themeInitScript } from "@/hooks/useTheme";
 import { site } from "@/data/site";
@@ -9,9 +9,21 @@ import Footer from "@/components/common/Footer/Footer";
 import BackToTop from "@/components/common/BackToTop/BackToTop";
 import "./globals.scss";
 
-// Corporate type pairing: Plus Jakarta Sans (headings) + Inter (UI & body).
-const display = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Brand type pairing:
+//   Primary   — Noirden (headings, display text, logo-style titles)
+//   Secondary — Gilroy (body & UI). Add the Gilroy font files to src/app/fonts/ and
+//               load them here with localFont({ variable: "--font-body" }).
+const display = localFont({
+  src: [
+    { path: "./fonts/Noirden-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/Noirden-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/Noirden-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/Noirden-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -62,7 +74,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-theme="dark"
-      className={`${display.variable} ${body.variable}`}
+      className={display.variable}
       suppressHydrationWarning
     >
       <head>

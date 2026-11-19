@@ -31,12 +31,10 @@ $cream-200: #efe9dc;
 $white: #ffffff;
 
 // Typography
-$font-display: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
-$font-body: var(--font-body), "Inter", system-ui, sans-serif;
-// UI labels use the body face (no monospace "terminal" look). Code-style mockups
-// can still opt into $font-code.
-$font-mono: var(--font-body), "Inter", system-ui, sans-serif;
-$font-code: ui-monospace, "SFMono-Regular", Menlo, monospace;
+$font-display: var(--font-display), "Noirden", system-ui, sans-serif;
+$font-body: var(--font-body, "Gilroy"), "Gilroy", system-ui, sans-serif;
+// UI labels use the body face (Gilroy).
+$font-mono: $font-body;
 
 // Breakpoints (mirror Bootstrap 5)
 $breakpoints: (

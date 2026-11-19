@@ -66,7 +66,7 @@ export default function HeroSection() {
           duration: 1.8,
           ease: "power2.out",
           onUpdate: () => (el.textContent = formatStat(s, obj.v)),
-          scrollTrigger: { trigger: ".hero__stats", start: "top 90%", once: true },
+          scrollTrigger: { trigger: ".hero__stats", start: "top 90%", toggleActions: "play none none none" },
         });
       });
 

@@ -49,13 +49,15 @@ export default function GallerySection({
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        // The caption bar isn't rendered in the no-WebGL fallback
+        if (!root.current?.querySelector(".gallery__bar")) return;
         gsap.from(".gallery__bar > *", {
           y: 24,
           autoAlpha: 0,
           duration: 1,
           stagger: 0.1,
           ease: "expo.out",
-          scrollTrigger: { trigger: ".gallery__stage", start: "top 75%", once: true },
+          scrollTrigger: { trigger: ".gallery__stage", start: "top 75%", toggleActions: "play none none none" },
         });
       });
       return () => mm.revert();
@@ -68,6 +70,7 @@ export default function GallerySection({
     () => {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
+        if (!root.current?.querySelector(".gallery__cap-line")) return;
         gsap.fromTo(".gallery__cap-line > *", { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.06, ease: "expo.out" });
       });
       return () => mm.revert();

@@ -1,42 +1,71 @@
-// ⚠️ PLACEHOLDER TEAM — replace names, roles and bios with the real NUVOSID TECH team.
-// To show a photo, put it in /public/images/team/ and set `photo: "/images/team/<file>.jpg"`
-// (square, at least 600×600). Without a photo the card shows the person's initials.
+// Core team — same members, order and details as the "Our Core Team" section on nuvosid.com.
+// Photos live in /public/images/team/ (portrait, ~490×520). Without a photo the card shows
+// the person's initials.
+// `credentials`: qualifications / memberships shown under the role.
 // `linkedin`: full profile URL, or leave empty to hide the icon.
 export const team = [
   {
-    id: "founder",
-    name: "Team Member Name",
-    role: "Founder & CEO",
-    bio: "Leads company vision, client partnerships and product strategy.",
-    photo: "",
+    id: "siddharth-sharma",
+    name: "Siddharth Sharma",
+    role: "Founder & Promoter",
+    credentials: "B.Tech Civil Engineering, M.Tech Structures, M.Sc. Interior Design, Member IIID, Member FFSC",
+    photo: "/images/team/team5.png",
     linkedin: "",
     tone: "accent",
   },
   {
-    id: "cto",
-    name: "Team Member Name",
-    role: "Chief Technology Officer",
-    bio: "Owns architecture, engineering standards and delivery quality.",
-    photo: "",
+    id: "prachi-mehta",
+    name: "Prachi Mehta",
+    role: "Co-Founder & Promoter",
+    credentials: "Chartered Accountant, Director NIF Global Udaipur",
+    photo: "/images/team/team2.png",
     linkedin: "",
     tone: "lime",
   },
   {
-    id: "design-lead",
-    name: "Team Member Name",
-    role: "Head of Design",
-    bio: "Shapes user journeys, design systems and brand experiences.",
-    photo: "",
+    id: "arun-kumar-sharma",
+    name: "Arun Kumar Sharma",
+    role: "Chairman Emeritus",
+    credentials: "B.Tech Civil Engineering (IIT Delhi), M.B.A, LL.B, MIE",
+    photo: "/images/team/team3.png",
     linkedin: "",
     tone: "accent",
   },
   {
-    id: "engineering-lead",
-    name: "Team Member Name",
-    role: "Lead Engineer",
-    bio: "Builds scalable web, mobile and cloud platforms end to end.",
-    photo: "",
+    id: "shreyash-shah",
+    name: "Shreyash Shah",
+    role: "Executive Director",
+    credentials: "B.Tech Civil Engineering",
+    photo: "/images/team/team1.png",
     linkedin: "",
     tone: "lime",
+  },
+  {
+    id: "divyanshu-shrimali",
+    name: "Divyanshu Shrimali",
+    role: "Executive Director",
+    credentials: "B.Tech Civil Engineering",
+    photo: "/images/team/team4.png",
+    linkedin: "",
+    tone: "accent",
+  },
+  {
+    id: "shantanu-sharma",
+    name: "Shantanu Sharma",
+    role: "Architect & Associated Consultant",
+    credentials:
+      "B.Arch, M.Arch Urban Planning, Member COA, Member IIID, Member IIA, Certified Valuer, Member ITPI",
+    photo: "/images/team/team7.png",
+    linkedin: "",
+    tone: "lime",
+  },
+  {
+    id: "divya-sharma",
+    name: "Divya Sharma",
+    role: "Architect & Associated Consultant",
+    credentials: "B.Arch, M.Arch Landscape Design & Planning, Member COA, Member IIID, Member IIA",
+    photo: "/images/team/team6.png",
+    linkedin: "",
+    tone: "accent",
   },
 ];

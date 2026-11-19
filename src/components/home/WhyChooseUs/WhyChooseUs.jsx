@@ -15,7 +15,7 @@ export default function WhyChooseUs() {
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
         gsap.utils.toArray(".why__row").forEach((row) => {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", toggleActions: "play none none none" } });
           tl.set(row, { autoAlpha: 1 })
             .fromTo(row.querySelector(".why__rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.inOut" })
             .from(row.querySelector(".why__num"), { yPercent: 100, autoAlpha: 0, duration: 0.9, ease: "expo.out" }, 0.25)

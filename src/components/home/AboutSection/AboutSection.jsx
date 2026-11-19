@@ -39,7 +39,7 @@ export default function AboutSection() {
           duration: 1,
           stagger: 0.08,
           ease: "expo.out",
-          scrollTrigger: { trigger: root.current, start: "top 75%", once: true },
+          scrollTrigger: { trigger: root.current, start: "top 75%", toggleActions: "play none none none" },
         });
       });
       return () => mm.revert();

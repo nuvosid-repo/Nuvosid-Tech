@@ -115,9 +115,9 @@
   }
 
   &__title {
-    font-size: clamp(2.4rem, 5vw, 4.6rem);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.1rem, 5vw, 4.6rem);
+    line-height: 1.1;
+    letter-spacing: 0;
     // Brushed-metal fade on the plain words
     .rt-word-inner:not(.text-gradient) {
       background: linear-gradient(180deg, var(--text) 35%, color-mix(in srgb, var(--text) 55%, transparent) 115%);
@@ -350,7 +350,7 @@
     font-family: $font-display;
     font-weight: 700;
     font-size: clamp(2rem, 3.4vw, 2.9rem);
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, var(--text) 40%, color-mix(in srgb, var(--text) 50%, transparent) 120%);
     -webkit-background-clip: text;
