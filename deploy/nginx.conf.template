@@ -1,0 +1,28 @@
+# Nginx reverse proxy for the Nuvosid Tech website.
+# deploy/setup-server.sh replaces __DOMAIN__ / __PORT__ and installs this as
+# /etc/nginx/sites-available/nuvosid-tech. Certbot then adds HTTPS (port 443)
+# and the HTTP → HTTPS redirect to this file automatically.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__;
+
+    # Careers form uploads a resume of up to 4 MB (+ form fields); Nginx's default is 1 MB.
+    client_max_body_size 10m;
+
+    location / {
+        proxy_pass http://127.0.0.1:__PORT__;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # Nginx is the edge, so pass the real client IP and *overwrite* any
+        # X-Forwarded-For sent by the browser — the forms' rate limit trusts it.
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+    }
+}

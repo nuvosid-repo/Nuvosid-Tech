@@ -40,6 +40,18 @@ export default function SmoothScroll() {
     };
   }, [lenisRef]);
 
+  // Web fonts (Noirden) can finish loading after ScrollTrigger measured the page;
+  // the swap changes text heights, so re-measure once they're ready.
+  useEffect(() => {
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Lock scrolling while the preloader is visible; then honour any URL hash.
   useEffect(() => {
     const lenis = lenisRef.current;

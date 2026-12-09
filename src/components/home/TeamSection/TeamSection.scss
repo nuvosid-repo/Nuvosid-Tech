@@ -49,10 +49,6 @@
   &__nav {
     display: flex;
     gap: 0.6rem;
-    .icon-btn:disabled {
-      opacity: 0.35;
-      pointer-events: none;
-    }
   }
   &__dots {
     --dot: 14px;

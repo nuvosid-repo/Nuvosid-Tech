@@ -15,11 +15,12 @@ export default function BrandStatement() {
       <div className="container">
         <div className="row g-5 align-items-start">
           <div className="col-lg-8">
+            {/* One-shot reveal (not scrubbed): a scroll-scrubbed heading stays hidden while the
+                section sits low in the viewport or when scrolling back up, leaving this column blank. */}
             <RevealText
               id="brand-statement-title"
               segments={STATEMENT}
-              scrub
-              stagger={0.12}
+              stagger={0.1}
               className="display-lg brand-statement__title"
             />
           </div>

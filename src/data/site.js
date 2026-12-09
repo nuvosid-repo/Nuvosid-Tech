@@ -9,7 +9,9 @@ export const site = {
   tagline: "THINK SUCCESS. THINK GROWTH. THINK NUVOSID.",
   description:
     "NUVOSID TECH transforms ambitious ideas into powerful digital experiences through innovative technology, creative thinking and intelligent solutions.",
-  url: "https://www.nuvosidtech.com", // placeholder
+  // Public URL of the live site (used for SEO metadata + sitemap). Override with
+  // NEXT_PUBLIC_SITE_URL at build time if it ever moves — see deploy/README.md.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://tech.nuvosid.com").replace(/\/+$/, ""),
   contact: {
     email: "nuvosid.tech@gmail.com",
     phones: ["+91 88244 70143", "+91 96362 12273"],
