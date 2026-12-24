@@ -27,6 +27,15 @@
     font-size: 0.75rem;
     color: var(--accent);
   }
+  &__holding {
+    max-width: 46rem;
+    p {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+  }
   &__updated {
     margin-top: 1rem;
     font-size: 0.75rem;

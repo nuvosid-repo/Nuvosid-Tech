@@ -1,7 +1,7 @@
 // Central list of site photography.
-// ⚠️ PLACEHOLDER STOCK PHOTOS (Unsplash License) — replace the files in
-// src/assets/stock with real NUVOSID TECH office/team photos (same file names)
-// when available. See src/assets/stock/CREDITS.md.
+// Stock photos (Unsplash License) used as generic illustrations — they are not
+// presented as NUVOSID Technology's office or team. Swap in real photos (same file
+// names) when available. See src/assets/stock/CREDITS.md.
 // Static imports let next/image generate size info and a blur-up placeholder.
 import heroTeamJpg from "@/assets/stock/hero-team.jpg";
 import clientMeetingJpg from "@/assets/stock/client-meeting.jpg";
@@ -10,7 +10,6 @@ import codeDarkJpg from "@/assets/stock/code-dark.jpg";
 import officeHallJpg from "@/assets/stock/office-hall.jpg";
 import officeLoftJpg from "@/assets/stock/office-loft.jpg";
 import officeWindowJpg from "@/assets/stock/office-window.jpg";
-import serviceAiJpg from "@/assets/stock/service-ai.jpg";
 import serviceCloudJpg from "@/assets/stock/service-cloud.jpg";
 import serviceEcommerceJpg from "@/assets/stock/service-ecommerce.jpg";
 import serviceMobileJpg from "@/assets/stock/service-mobile.jpg";
@@ -43,14 +42,14 @@ export const images = {
   analyticsLaptop: img(analyticsLaptopJpg, "Analytics dashboard open on a laptop"),
 };
 
-// Keyed by service id (src/data/services.js)
+// Keyed by service id (homeServices in src/data/services.js)
 export const serviceImages = {
-  "website-development": img(serviceWebsiteJpg, "Laptop showing website code on a clean desk"),
-  "web-application-development": img(serviceWebappJpg, "Web application dashboard with charts"),
-  "mobile-app-development": img(serviceMobileJpg, "Developer testing a mobile app next to a laptop"),
-  "ui-ux-design": img(serviceUiuxJpg, "Designer sketching wireframes on paper"),
-  "custom-software-development": img(serviceSoftwareJpg, "Close-up of application source code"),
-  "ai-automation": img(serviceAiJpg, "Abstract illustration of artificial intelligence"),
-  "ecommerce-development": img(serviceEcommerceJpg, "Customer paying at a shop counter"),
-  "cloud-solutions": img(serviceCloudJpg, "Server racks in a data centre"),
+  "business-websites": img(serviceWebsiteJpg, "Laptop showing website code on a clean desk"),
+  ecommerce: img(serviceEcommerceJpg, "Customer paying at a shop counter"),
+  "web-applications": img(serviceWebappJpg, "Web application dashboard with charts"),
+  redesign: img(serviceUiuxJpg, "Designer sketching wireframes on paper"),
+  maintenance: img(serviceSoftwareJpg, "Close-up of application source code"),
+  cloud: img(serviceCloudJpg, "Server racks in a data centre"),
+  "social-media": img(serviceMobileJpg, "Smartphone in hand next to a laptop"),
+  branding: img(teamWorkshopJpg, "Brand workshop with sticky notes on a whiteboard"),
 };

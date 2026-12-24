@@ -4,9 +4,9 @@ import Icon from "@/components/ui/Icon";
 import "./BrandStatement.scss";
 
 const STATEMENT = [
-  { text: "We don't just build", break: true },
-  { text: "software.", break: true },
-  { text: "We build what's next.", highlight: true },
+  { text: "Think success.", break: true },
+  { text: "Think growth.", break: true },
+  { text: "Think NUVOSID.", highlight: true },
 ];
 
 export default function BrandStatement() {
@@ -27,15 +27,15 @@ export default function BrandStatement() {
           <div className="col-lg-4">
             <FadeIn className="brand-statement__aside" delay={0.2}>
               <p className="lead-c">
-                NUVOSID TECH works at the intersection of strategy, design and engineering — crafting intelligent
-                digital platforms that help ambitious brands move faster, scale with confidence and delight their
-                customers.
+                NUVOSID Technology helps businesses grow online. We build the websites and software they run on, and
+                we manage the social media marketing that brings customers to them — so one team understands both your
+                technology and your brand.
               </p>
               <p className="brand-statement__signature">
                 <span className="brand-statement__icon">
                   <Icon name="sparkles" />
                 </span>
-                <span className="mono">Strategy · Design · Engineering</span>
+                <span className="mono">Software Development · Digital Marketing</span>
               </p>
             </FadeIn>
           </div>

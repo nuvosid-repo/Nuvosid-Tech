@@ -3,8 +3,6 @@
 import { useRef } from "react";
 import { gsap, MQ, useGSAP } from "@/lib/animations";
 import { useApp } from "@/context/AppContext";
-import { heroStats } from "@/data/stats";
-import { formatNumber } from "@/lib/utils";
 import RevealText from "@/components/animations/RevealText";
 import Button from "@/components/ui/Button";
 import SmartLink from "@/components/ui/SmartLink";
@@ -14,11 +12,11 @@ import HeroShowcase from "./HeroShowcase";
 import "./HeroSection.scss";
 
 const HEADLINE = [
-  { text: "We build digital products", break: true },
+  { text: "Websites, software & marketing", break: true },
   { text: "that help businesses grow.", highlight: true },
 ];
 
-const CAPABILITIES = ["Web & mobile apps", "AI & automation", "Cloud & DevOps", "UI/UX design"];
+const CAPABILITIES = ["Websites & e-commerce", "Custom web applications", "Social media marketing", "Complete branding"];
 
 const STACK = [
   { icon: "react", label: "React" },
@@ -27,8 +25,6 @@ const STACK = [
   { icon: "python", label: "Python" },
   { icon: "aws", label: "AWS" },
 ];
-
-const formatStat = (s, v) => `${s.prefix || ""}${formatNumber(v, s.decimals || 0)}${s.suffix || ""}`;
 
 /**
  * Centered, cinematic hero: headline + CTAs over a three.js dot-wave field,
@@ -56,19 +52,6 @@ export default function HeroSection() {
       // Floating glass chips beside the window
       gsap.to(".hero__chip--left", { y: -10, duration: 3.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
       gsap.to(".hero__chip--right", { y: 10, duration: 3.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.2 });
-
-      // Stats count up when they scroll into view
-      root.current.querySelectorAll(".hero__stat-value[data-count]").forEach((el, i) => {
-        const s = heroStats[i];
-        const obj = { v: 0 };
-        gsap.to(obj, {
-          v: s.value,
-          duration: 1.8,
-          ease: "power2.out",
-          onUpdate: () => (el.textContent = formatStat(s, obj.v)),
-          scrollTrigger: { trigger: ".hero__stats", start: "top 90%", toggleActions: "play none none none" },
-        });
-      });
 
       const mm = gsap.matchMedia();
 
@@ -132,10 +115,10 @@ export default function HeroSection() {
           <SmartLink href="/services" className="hero__announce" data-reveal="">
             <span className="hero__announce-tag">
               <span className="hero__dot" aria-hidden="true" />
-              Software development company
+              Software development &amp; digital marketing · Udaipur
             </span>
             <span className="hero__announce-cta">
-              Explore services
+              Our services
               <Icon name="arrow-right" />
             </span>
           </SmartLink>
@@ -143,16 +126,17 @@ export default function HeroSection() {
           <RevealText as="h1" id="hero-title" mode="manual" segments={HEADLINE} className="hero__title display-xl" />
 
           <p className="hero__lead lead-c" data-reveal="">
-            NUVOSID TECH designs, builds and scales websites, web platforms, mobile apps and AI-powered software for
-            startups and growing enterprises.
+            NUVOSID Technology is a software development and digital marketing company in Udaipur, Rajasthan. We
+            build websites, online stores and custom web applications — and manage social media marketing — for
+            growing businesses.
           </p>
 
           <div className="hero__ctas" data-reveal="">
             <Button href="/contact" className="hero__btn-primary">
               Start a project
             </Button>
-            <Button href="/our-work" variant="ghost" icon="arrow-right" className="hero__btn-ghost">
-              View our work
+            <Button href="/services" variant="ghost" icon="arrow-right" className="hero__btn-ghost">
+              Explore services
             </Button>
           </div>
 
@@ -178,8 +162,8 @@ export default function HeroSection() {
               <Icon name="layers" />
             </span>
             <span>
-              <strong>End-to-end delivery</strong>
-              <span>Strategy · Design · Build · Support</span>
+              <strong>Two verticals</strong>
+              <span>Software · Social media marketing</span>
             </span>
           </div>
           <div className="hero__chip hero__chip--right" aria-hidden="true">
@@ -192,20 +176,6 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <dl className="hero__stats" data-reveal="">
-          {heroStats.map((s) => (
-            <div className="hero__stat" key={s.label}>
-              <dt className="hero__stat-label">{s.label.replace("\n", " ")}</dt>
-              <dd className="hero__stat-value" data-count="">
-                {formatStat(s, s.value)}
-              </dd>
-            </div>
-          ))}
-          <div className="hero__stat">
-            <dt className="hero__stat-label">Response time</dt>
-            <dd className="hero__stat-value">24h</dd>
-          </div>
-        </dl>
       </div>
     </section>
   );

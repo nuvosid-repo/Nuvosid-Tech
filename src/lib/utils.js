@@ -16,16 +16,6 @@ export const formatNumber = (value, decimals = 0) =>
     maximumFractionDigits: decimals,
   });
 
-/**
- * Gmail web compose URL. Used instead of `mailto:` because many visitors have
- * no desktop mail app configured, so `mailto:` silently does nothing.
- * Open it in a new tab (see `newTab`).
- */
-export const composeMail = (to, { subject, body } = {}) => {
-  const params = new URLSearchParams({ view: "cm", fs: "1", to });
-  if (subject) params.set("su", subject);
-  if (body) params.set("body", body);
-  return `https://mail.google.com/mail/?${params}`;
-};
-
-export const newTab = { target: "_blank", rel: "noopener noreferrer" };
+/** Standard `mailto:` link for an email address (optionally with a subject). */
+export const mailto = (to, { subject } = {}) =>
+  `mailto:${to}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { services } from "@/data/services";
+import { serviceOptions } from "@/data/services";
 import { site } from "@/data/site";
 import FadeIn from "@/components/animations/FadeIn";
 import Icon from "@/components/ui/Icon";
-import { composeMail, cx, newTab } from "@/lib/utils";
-import { BUDGETS, validateContact } from "@/lib/forms";
+import { cx, mailto } from "@/lib/utils";
+import { validateContact } from "@/lib/forms";
 import "./ContactSection.scss";
 
 function FieldError({ name, errors }) {
@@ -18,7 +18,7 @@ function FieldError({ name, errors }) {
 }
 
 const noop = () => () => {};
-const EMPTY = { name: "", email: "", phone: "", company: "", service: null, budget: BUDGETS[0], message: "", website: "" };
+const EMPTY = { name: "", email: "", phone: "", company: "", service: null, budget: "", message: "", website: "" };
 
 export default function ContactSection() {
   const [form, setForm] = useState(EMPTY);
@@ -30,7 +30,7 @@ export default function ContactSection() {
   // Pre-select a service when arriving from /contact?service=<id>
   // (service stays null until the visitor picks one themselves).
   const search = useSyncExternalStore(noop, () => window.location.search, () => "");
-  const preset = services.find((s) => s.id === new URLSearchParams(search).get("service"))?.title ?? "";
+  const preset = serviceOptions.find((o) => o.id === new URLSearchParams(search).get("service"))?.label ?? "";
   const values = { ...form, service: form.service ?? preset };
 
   const update = (e) => {
@@ -90,9 +90,9 @@ export default function ContactSection() {
         <div className="row g-5">
           <div className="col-lg-5">
             <FadeIn className="contact__info">
-              <h2 className="display-sm">Talk to our team</h2>
+              <h2 className="display-sm">Contact details</h2>
               <p className="lead-c mt-3">
-                Share a few details about your project and we&apos;ll get back to you within one business day.
+                Prefer to write or call? Reach us directly — or fill in the form and our team will get in touch.
               </p>
 
               <ul className="contact__channels">
@@ -102,7 +102,7 @@ export default function ContactSection() {
                   </span>
                   <span>
                     <small className="mono">Email</small>
-                    <a href={composeMail(site.contact.email)} {...newTab} className="link-underline">
+                    <a href={mailto(site.contact.email)} className="link-underline">
                       {site.contact.email}
                     </a>
                   </span>
@@ -122,10 +122,21 @@ export default function ContactSection() {
                 </li>
                 <li>
                   <span className="contact__icon">
+                    <Icon name="globe" />
+                  </span>
+                  <span>
+                    <small className="mono">Website</small>
+                    <a href={site.url} className="link-underline">
+                      {site.url.replace(/^https?:\/\//, "")}
+                    </a>
+                  </span>
+                </li>
+                <li>
+                  <span className="contact__icon">
                     <Icon name="pin" />
                   </span>
                   <span>
-                    <small className="mono">Office</small>
+                    <small className="mono">Location</small>
                     {site.contact.location}
                   </span>
                 </li>
@@ -140,11 +151,8 @@ export default function ContactSection() {
                   <span className="contact__done-icon">
                     <Icon name="check" />
                   </span>
-                  <h3>Thank you — your enquiry is in.</h3>
-                  <p>
-                    We&apos;ve received your details and will get back to you within one business day. Need something
-                    sooner? Call us on <span style={{ whiteSpace: "nowrap" }}>{site.contact.phones[0]}</span>.
-                  </p>
+                  <h3>Thank you — we&apos;ve received your enquiry.</h3>
+                  <p>Our team will review your requirements and get in touch with you.</p>
                   <button type="button" className="btn-c btn-c--ghost" onClick={() => setState("idle")}>
                     <span>Send another enquiry</span>
                     <Icon name="arrow-right" />
@@ -159,45 +167,44 @@ export default function ContactSection() {
                 </div>
                 <div className="contact__grid">
                   <div className="contact__field">
-                    <label htmlFor="contact-name">Full name *</label>
+                    <label htmlFor="contact-name">Full Name *</label>
                     <input type="text" autoComplete="name" required {...field("name")} />
                     <FieldError name="name" errors={errors} />
                   </div>
                   <div className="contact__field">
-                    <label htmlFor="contact-email">Work email *</label>
+                    <label htmlFor="contact-email">Email Address *</label>
                     <input type="email" inputMode="email" autoComplete="email" required {...field("email")} />
                     <FieldError name="email" errors={errors} />
                   </div>
                   <div className="contact__field">
-                    <label htmlFor="contact-phone">Phone</label>
-                    <input type="tel" inputMode="tel" autoComplete="tel" {...field("phone")} />
+                    <label htmlFor="contact-phone">Phone Number *</label>
+                    <input type="tel" inputMode="tel" autoComplete="tel" required {...field("phone")} />
                     <FieldError name="phone" errors={errors} />
                   </div>
                   <div className="contact__field">
-                    <label htmlFor="contact-company">Company</label>
-                    <input type="text" autoComplete="organization" {...field("company")} />
+                    <label htmlFor="contact-company">Company Name *</label>
+                    <input type="text" autoComplete="organization" required {...field("company")} />
+                    <FieldError name="company" errors={errors} />
                   </div>
                   <div className="contact__field">
-                    <label htmlFor="contact-service">Service</label>
-                    <select {...field("service")}>
+                    <label htmlFor="contact-service">Service Required *</label>
+                    <select required {...field("service")}>
                       <option value="">Select a service</option>
-                      {services.map((s) => (
-                        <option key={s.id} value={s.title}>
-                          {s.title}
+                      {serviceOptions.map((o) => (
+                        <option key={o.id} value={o.label}>
+                          {o.label}
                         </option>
                       ))}
                     </select>
+                    <FieldError name="service" errors={errors} />
                   </div>
                   <div className="contact__field">
-                    <label htmlFor="contact-budget">Estimated budget</label>
-                    <select {...field("budget")}>
-                      {BUDGETS.map((b) => (
-                        <option key={b}>{b}</option>
-                      ))}
-                    </select>
+                    <label htmlFor="contact-budget">Estimated Budget *</label>
+                    <input type="text" placeholder="e.g. ₹50,000 or not sure yet" required {...field("budget")} />
+                    <FieldError name="budget" errors={errors} />
                   </div>
                   <div className="contact__field contact__field--full">
-                    <label htmlFor="contact-message">Project details *</label>
+                    <label htmlFor="contact-message">Project Description *</label>
                     <textarea rows={6} required {...field("message")} />
                     <FieldError name="message" errors={errors} />
                   </div>

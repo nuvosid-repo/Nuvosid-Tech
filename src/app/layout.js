@@ -25,39 +25,62 @@ const display = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
+const DEFAULT_TITLE = `${site.name} — Software Development & Digital Marketing in Udaipur`;
+
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — We Build the Future of Digital Experiences`,
+    default: DEFAULT_TITLE,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
-    "NUVOSID TECH",
-    "web development",
-    "web application development",
-    "mobile app development",
-    "UI/UX design",
-    "AI automation",
-    "cloud solutions",
-    "Three.js",
-    "Next.js",
+    "software development company in Udaipur",
+    "website development Udaipur",
+    "custom software development",
+    "e-commerce development",
+    "social media marketing in Udaipur",
+    "digital marketing services",
+    "React.js development",
+    "Next.js development",
   ],
   applicationName: site.name,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — We Build the Future of Digital Experiences`,
+    title: DEFAULT_TITLE,
     description: site.description,
     url: "/",
-    locale: "en_US",
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — We Build the Future of Digital Experiences`,
+    title: DEFAULT_TITLE,
     description: site.description,
   },
   robots: { index: true, follow: true },
+};
+
+// Structured data for search engines (business name, contact, location, services).
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  slogan: site.tagline,
+  url: site.url,
+  logo: `${site.url}/images/logo-nuvosid-dark.png`,
+  email: site.contact.email,
+  telephone: site.contact.phones,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "421–425 S.M. Lodha Complex, Near Court Circle",
+    addressLocality: "Udaipur",
+    addressRegion: "Rajasthan",
+    postalCode: "313001",
+    addressCountry: "IN",
+  },
+  areaServed: "IN",
+  knowsAbout: ["Website development", "Custom software development", "E-commerce development", "Social media marketing", "Digital marketing", "Branding"],
 };
 
 export const viewport = {
@@ -79,6 +102,10 @@ export default function RootLayout({ children }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       {/* Browser extensions (e.g. ColorZilla's `cz-shortcut-listen`, Grammarly) add attributes to
           <body> before React hydrates. This only ignores attribute diffs on <body> itself. */}

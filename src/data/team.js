@@ -1,5 +1,5 @@
 // Core team — based on the "Our Core Team" section on nuvosid.com, plus Tanishq Shrivastava
-// (Co-Founder, NUVOSID TECH).
+// (Co-Founder, NUVOSID Technology).
 // Photos live in /public/images/team/ (portrait, ~490×520). Without a photo the card shows
 // the person's initials.
 // `credentials`: qualifications / memberships shown under the role.

@@ -1,15 +1,14 @@
 import { images } from "@/data/images";
 import PageHero from "@/components/common/PageHero/PageHero";
 import Button from "@/components/ui/Button";
-import ServiceDetails from "@/components/pages/ServiceDetails/ServiceDetails";
-import TechnologySection from "@/components/home/TechnologySection/TechnologySection";
-import ProcessSection from "@/components/home/ProcessSection/ProcessSection";
+import VerticalsSection from "@/components/home/VerticalsSection/VerticalsSection";
+import ServicesSection from "@/components/home/ServicesSection/ServicesSection";
 import CTASection from "@/components/home/CTASection/CTASection";
 
 export const metadata = {
   title: "Services",
   description:
-    "Website and web app development, mobile apps, UI/UX design, custom software, AI & automation, e-commerce and cloud solutions by NUVOSID TECH.",
+    "Software development and social media & digital marketing services in Udaipur — business websites, e-commerce, custom web applications, branding and monthly marketing packages.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,18 +18,21 @@ export default function ServicesPage() {
       <PageHero
         image={images.codeDark}
         title="Services"
-        eyebrow="What We Do"
-        segments={[{ text: "Turning ideas into" }, { text: "digital reality.", highlight: true }]}
-        lead="End-to-end capabilities to design, build and scale digital products — from a single landing page to a complete platform."
+        eyebrow="Our Services"
+        segments={[{ text: "Build it." }, { text: "Then grow it.", highlight: true }]}
+        lead="Two business verticals: Software Development for websites and applications, and Social Media & Digital Marketing to bring customers to them."
       >
-        <Button href="/contact">Start a Project</Button>
-        <Button href="/our-work" variant="ghost">
-          See Our Work
+        <Button href="/services/software-development">Software Development</Button>
+        <Button href="/services/social-media-marketing" variant="ghost">
+          Digital Marketing
         </Button>
       </PageHero>
-      <ServiceDetails />
-      <TechnologySection />
-      <ProcessSection />
+      <VerticalsSection
+        alt
+        eyebrow="Our Verticals"
+        segments={[{ text: "Choose what" }, { text: "you need.", highlight: true }]}
+      />
+      <ServicesSection />
       <CTASection />
     </>
   );

@@ -35,7 +35,7 @@ export default function WhyChooseUs() {
           id="why-title"
           eyebrow="Why Partner With Us"
           size="md"
-          segments={[{ text: "Why choose" }, { text: "Nuvosid Tech.", highlight: true }]}
+          segments={[{ text: "Why choose" }, { text: "NUVOSID Technology.", highlight: true }]}
         />
         <ol className="why__list">
           {features.map((f) => (

@@ -2,7 +2,7 @@
 
 All photos in this folder are from [Unsplash](https://unsplash.com) and are used under the
 [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required).
-They are placeholders until NUVOSID TECH supplies its own office / team photography.
+They are placeholders until NUVOSID Technology supplies its own office / team photography.
 
 | File | Unsplash photo ID |
 | --- | --- |

@@ -82,7 +82,7 @@ export default function Navbar() {
     <header ref={navRef} className={cx("navbar-c", open && "is-open")}>
       <div className="container">
         <nav className="navbar__inner" aria-label="Primary">
-          <SmartLink href="/" className="navbar__brand" aria-label="NUVOSID TECH — home">
+          <SmartLink href="/" className="navbar__brand" aria-label="NUVOSID Technology — home">
             <Logo priority />
           </SmartLink>
 

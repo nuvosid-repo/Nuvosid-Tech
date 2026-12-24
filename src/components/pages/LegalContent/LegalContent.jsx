@@ -1,8 +1,35 @@
+import { site } from "@/data/site";
+import { LEGAL_REVIEWED } from "@/data/legal";
+import { mailto } from "@/lib/utils";
 import SmartLink from "@/components/ui/SmartLink";
 import "./LegalContent.scss";
 
-/** Long-form legal copy with a sticky table of contents. */
-export default function LegalContent({ updated, sections }) {
+/**
+ * Long-form legal copy with a sticky table of contents.
+ * Until the copy is approved (LEGAL_REVIEWED in src/data/legal.js), production builds
+ * show a short holding notice and only `next dev` shows the draft.
+ */
+export default function LegalContent({ updated, sections, title }) {
+  const draft = !LEGAL_REVIEWED;
+  if (draft && process.env.NODE_ENV === "production") {
+    return (
+      <section className="legal section">
+        <div className="container">
+          <div className="legal__body legal__holding">
+            <p>
+              Our {title} is being finalised and will be published here soon. If you have any questions in the
+              meantime, please email us at{" "}
+              <a href={mailto(site.contact.email)} className="link-underline">
+                {site.contact.email}
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="legal section">
       <div className="container">
@@ -23,10 +50,13 @@ export default function LegalContent({ updated, sections }) {
           </div>
           <div className="col-lg-8">
             <div className="legal__body">
-              <p className="legal__notice mono">
-                Template copy — to be reviewed and approved by NUVOSID TECH&apos;s legal advisor before launch.
-              </p>
-              <p className="legal__updated mono">Last updated: {updated}</p>
+              {draft && (
+                <p className="legal__notice mono">
+                  Draft for review — visible only in development. Production shows a holding notice until this copy
+                  is approved (see src/data/legal.js).
+                </p>
+              )}
+              {updated && <p className="legal__updated mono">Last updated: {updated}</p>}
               {sections.map((s, i) => (
                 <article key={s.id} id={s.id} className="legal__section">
                   <h2>

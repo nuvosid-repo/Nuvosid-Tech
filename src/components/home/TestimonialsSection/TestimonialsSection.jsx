@@ -43,6 +43,9 @@ export default function TestimonialsSection() {
     setIndex((i) => (i + step + testimonials.length) % testimonials.length);
   };
 
+  // Hidden until genuine client reviews are added to src/data/testimonials.js
+  if (!testimonials.length) return null;
+
   const t = testimonials[index];
 
   return (

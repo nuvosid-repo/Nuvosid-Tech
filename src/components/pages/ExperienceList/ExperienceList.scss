@@ -1,0 +1,58 @@
+@use "styles/abstracts" as *;
+
+.experience {
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    scroll-margin-top: calc(#{$nav-height} + 1rem);
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-sm;
+    background: var(--accent-soft);
+    color: var(--accent);
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  &__title {
+    margin: 0.25rem 0 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+    line-height: 1.2;
+  }
+  &__text {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  &__link {
+    margin-top: auto;
+  }
+
+  &__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+}
