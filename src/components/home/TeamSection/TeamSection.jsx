@@ -3,6 +3,7 @@ import { team } from "@/data/team";
 import { cx } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import TeamSlider from "./TeamSlider";
 import "./TeamSection.scss";
@@ -16,7 +17,7 @@ const initials = (name) =>
     .toUpperCase();
 
 /** "Our Core Team" grid — used on Home and About. */
-export default function TeamSection({ alt = false }) {
+export default function TeamSection({ alt = false, showCta = false }) {
   return (
     <section className={cx("team section", alt && "section--alt")} aria-labelledby="team-title">
       <div className="container">
@@ -31,7 +32,8 @@ export default function TeamSection({ alt = false }) {
           </div>
           <div className="col-lg-5">
             <FadeIn as="p" className="lead-c">
-              Meet the founders, directors and consultants behind NUVOSID.
+              The founders, directors and consultants behind Nuvosid — decades of engineering, architecture and
+              business experience behind every project.
             </FadeIn>
           </div>
         </div>
@@ -76,6 +78,14 @@ export default function TeamSection({ alt = false }) {
           </TeamSlider>
         </FadeIn>
 
+        {showCta && (
+          <FadeIn className="team__cta">
+            <p className="lead-c">Want to build with us?</p>
+            <Button href="/careers" variant="ghost" icon="arrow-right">
+              Join the Team
+            </Button>
+          </FadeIn>
+        )}
       </div>
     </section>
   );

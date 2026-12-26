@@ -131,12 +131,7 @@ export const termsSections = [
     id: "pricing",
     title: "Pricing",
     body: [
-      [
-        "Software development: every project is quoted individually, based on requirements, technology, complexity, functionality and timeline. We do not publish fixed development prices.",
-        "Social Media & Digital Marketing package: ₹50,000 per month (service fee).",
-        "Complete Branding: a one-time branding fee of ₹70,000, followed by digital marketing at ₹50,000 per month. The one-time fee and the monthly fee are charged separately.",
-      ],
-      "Prices shown on the website may be revised. Taxes, payment terms and billing details will be set out in your quote or agreement.",
+      "Every project and service is quoted individually, based on your requirements, scope and timeline. We do not publish fixed prices on this website. Taxes, payment terms and billing details will be set out in your quote or agreement.",
     ],
   },
   {

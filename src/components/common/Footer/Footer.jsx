@@ -6,7 +6,7 @@ import { footerColumns, legalLinks, site } from "@/data/site";
 import SmartLink from "@/components/ui/SmartLink";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/common/Logo/Logo";
-import { mailto } from "@/lib/utils";
+import { composeMail, newTab } from "@/lib/utils";
 import { validateNewsletter } from "@/lib/forms";
 import "./Footer.scss";
 
@@ -72,7 +72,7 @@ export default function Footer() {
       <div className="container">
         <div className="row g-5 align-items-end footer__top">
           <div className="col-lg-7">
-            <p className="eyebrow">Our Motto</p>
+            <p className="eyebrow">Engineering Digital Futures</p>
             <h2 id="footer-heading" className="footer__tagline display-md mt-3 footer__reveal" data-reveal="">
               <span className="footer__line"><span>Think Success. Think</span></span>{" "}
               <span className="footer__line"><span>Growth. Think</span></span>{" "}
@@ -124,18 +124,23 @@ export default function Footer() {
           <div className="footer__col footer__about">
             <Logo variant="full" />
             <p>{site.description}</p>
-            {/* Official company profiles only (src/data/site.js) — hidden while none are live */}
-            {site.social.length > 0 && (
-              <ul className="footer__social" aria-label="Social media">
-                {site.social.map((s) => (
-                  <li key={s.label}>
+            <ul className="footer__social" aria-label="Social media">
+              {site.social.map((s) => (
+                <li key={s.label}>
+                  {s.href && s.href !== "#" ? (
                     <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
                       <Icon name={s.icon} />
                     </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+                  ) : (
+                    // Profile URL not supplied yet — shown as a non-interactive badge.
+                    <span className="is-pending" title={`${s.label} — profile link coming soon`}>
+                      <Icon name={s.icon} />
+                      <span className="sr-only">{s.label} (coming soon)</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {footerColumns.map((col) => (
@@ -158,7 +163,7 @@ export default function Footer() {
             <ul className="footer__contact">
               <li>
                 <Icon name="mail" />
-                <a href={mailto(site.contact.email)} className="link-underline">
+                <a href={composeMail(site.contact.email)} {...newTab} className="link-underline">
                   {site.contact.email}
                 </a>
               </li>

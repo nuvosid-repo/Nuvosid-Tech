@@ -4,7 +4,7 @@ import { images } from "@/data/images";
 import RevealText from "@/components/animations/RevealText";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
-import { mailto } from "@/lib/utils";
+import { composeMail, newTab } from "@/lib/utils";
 import "./CTASection.scss";
 
 /** Closing call-to-action: photo-backed panel with clear next steps. */
@@ -26,17 +26,17 @@ export default function CTASection() {
             <RevealText
               id="cta-title"
               className="display-lg cta__title"
-              segments={[{ text: "Tell us what" }, { text: "you need.", highlight: true }]}
+              segments={[{ text: "Have a project in mind?" }, { text: "Let's talk.", highlight: true }]}
             />
             <FadeIn as="p" className="lead-c cta__lead" delay={0.1}>
-              Tell us about the website, software or social media marketing you need. Share a few details and our team
-              will get in touch.
+              Tell us about your idea, product or platform. We&apos;ll respond within one business day with next steps
+              and a clear proposal.
             </FadeIn>
             <FadeIn className="cta__actions" delay={0.2}>
               <Button href="/contact" icon="arrow-right">
                 Start a project
               </Button>
-              <Button href={mailto(site.contact.email)} variant="ghost" icon="mail">
+              <Button href={composeMail(site.contact.email)} {...newTab} variant="ghost" icon="mail">
                 {site.contact.email}
               </Button>
             </FadeIn>

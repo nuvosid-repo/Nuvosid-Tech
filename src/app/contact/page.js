@@ -3,9 +3,8 @@ import PageHero from "@/components/common/PageHero/PageHero";
 import ContactSection from "@/components/pages/ContactSection/ContactSection";
 
 export const metadata = {
-  title: "Contact Us",
-  description:
-    "Contact NUVOSID Technology in Udaipur about website development, custom software or social media marketing. Share your requirements and our team will get in touch.",
+  title: "Contact",
+  description: "Tell NUVOSID Technology about your project — websites, apps, AI and cloud. We reply within one business day.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,9 +14,9 @@ export default function ContactPage() {
       <PageHero
         image={images.officeHall}
         title="Contact"
-        eyebrow="Contact Us"
-        segments={[{ text: "Tell Us What" }, { text: "You Need.", highlight: true }]}
-        lead="Contact us about a website, software development or social media marketing. Share a few details about your requirements and our team will get in touch."
+        eyebrow="Let's Start a Conversation"
+        segments={[{ text: "Let's build something" }, { text: "extraordinary.", highlight: true }]}
+        lead="Have an idea, a product to scale or a platform to modernise? Tell us about it."
       />
       <ContactSection />
     </>

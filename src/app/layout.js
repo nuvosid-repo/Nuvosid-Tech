@@ -25,7 +25,7 @@ const display = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const DEFAULT_TITLE = `${site.name} — Software Development & Digital Marketing in Udaipur`;
+const DEFAULT_TITLE = `${site.name} — Software Development Company in Udaipur`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -39,8 +39,6 @@ export const metadata = {
     "website development Udaipur",
     "custom software development",
     "e-commerce development",
-    "social media marketing in Udaipur",
-    "digital marketing services",
     "React.js development",
     "Next.js development",
   ],
@@ -80,7 +78,7 @@ const organizationLd = {
     addressCountry: "IN",
   },
   areaServed: "IN",
-  knowsAbout: ["Website development", "Custom software development", "E-commerce development", "Social media marketing", "Digital marketing", "Branding"],
+  knowsAbout: ["Website development", "Custom software development", "E-commerce development", "Mobile app development", "UI/UX design", "Cloud solutions"],
 };
 
 export const viewport = {

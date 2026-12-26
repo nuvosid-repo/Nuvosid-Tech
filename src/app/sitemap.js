@@ -4,8 +4,6 @@ const ROUTES = [
   "",
   "/about",
   "/services",
-  "/services/software-development",
-  "/services/social-media-marketing",
   "/our-work",
   "/careers",
   "/contact",

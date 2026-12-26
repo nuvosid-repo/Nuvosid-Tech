@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations";
 import Image from "next/image";
-import { homeServices as services } from "@/data/services";
+import { services } from "@/data/services";
 import { serviceImages } from "@/data/images";
 import { cx } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -86,13 +86,13 @@ export default function ServicesSection() {
               id="services-title"
               eyebrow="Our Services"
               size="md"
-              segments={[{ text: "Software development", break: true }, { text: "& digital marketing.", highlight: true }]}
+              segments={[{ text: "Turning ideas into", break: true }, { text: "digital reality.", highlight: true }]}
             />
           </div>
           <div className="col-lg-5">
             <FadeIn as="p" className="lead-c">
-              Two verticals under one roof: we build your website or software, and we market your business on
-              social media. Choose a service to see how it helps.
+              End-to-end capabilities to design, build and scale digital products — choose a service to see how we
+              approach it.
             </FadeIn>
           </div>
         </div>
@@ -168,15 +168,11 @@ export default function ServicesSection() {
                     <p className="services__desc" data-anim>
                       {s.summary}
                     </p>
-                    <p className="services__value" data-anim>
-                      <Icon name="check" />
-                      <span>{s.value}</span>
-                    </p>
                   </div>
                 </div>
 
                 <div data-anim>
-                  <p className="services__label mono">Includes</p>
+                  <p className="services__label mono">Core Stack</p>
                   <ul className="services__stack">
                     {s.stack.map((t) => (
                       <li className="chip" key={t}>
@@ -188,12 +184,11 @@ export default function ServicesSection() {
 
                 <div className="services__footer" data-anim>
                   <div>
-                    <p className="services__label mono">{s.meta.label}</p>
-                    <p className="services__metric">{s.meta.value}</p>
-                    {s.note && <p className="services__note">{s.note}</p>}
+                    <p className="services__label mono">{s.metric.label}</p>
+                    <p className="services__metric">{s.metric.value}</p>
                   </div>
-                  <Button href={s.href} size="sm">
-                    Learn More
+                  <Button href={`/services#${s.id}`} size="sm">
+                    Explore Service
                   </Button>
                 </div>
               </div>

@@ -10,7 +10,7 @@ import "./HeroShowcase.scss";
 
 /**
  * "Code → product" studio window for the hero.
- * Editor tabs (Web / Cloud) auto-rotate; for each one the code
+ * Editor tabs (Web / Mobile / AI / Cloud) auto-rotate; for each one the code
  * types itself on the left while the matching product builds up on the right.
  * Everything shown is illustrative UI, not client data.
  */
@@ -36,6 +36,45 @@ const TABS = [
       "    </Layout>",
       "  );",
       "}",
+    ],
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    file: "mobile/App.tsx",
+    icon: "react",
+    lang: "React Native",
+    status: "iOS & Android build ready",
+    code: [
+      "export default function App() {",
+      "  const { user } = useAuth();",
+      "",
+      "  return (",
+      "    <NavigationContainer>",
+      '      <Tab.Screen name="Home" component={Home} />',
+      '      <Tab.Screen name="Orders" component={Orders} />',
+      "    </NavigationContainer>",
+      "  );",
+      "}",
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI",
+    file: "ai/assistant.py",
+    icon: "python",
+    lang: "Python",
+    status: "Assistant online",
+    code: [
+      "from app.ai import Assistant",
+      "from app.tools import search_docs, create_ticket",
+      "",
+      "assistant = Assistant(",
+      "    tools=[search_docs, create_ticket],",
+      "    guardrails=True,",
+      ")",
+      "",
+      'answer = assistant.ask("Summarise open tickets")',
     ],
   },
   {
@@ -110,6 +149,66 @@ function WebPreview() {
   );
 }
 
+function MobilePreview() {
+  return (
+    <div className="sc-phone" data-pv="">
+      <span className="sc-phone__notch" />
+      <p className="sc-phone__hello">Good morning</p>
+      <p className="sc-phone__title">Your orders</p>
+      <div className="sc-phone__card" data-pv="">
+        <div>
+          <p className="sc-phone__num">1,284</p>
+          <p className="sc-phone__delta">+12% this week</p>
+        </div>
+        <svg viewBox="0 0 120 44" className="sc-phone__spark" aria-hidden="true">
+          <path className="sc-spark-line" d="M2 38 L20 30 L36 33 L52 20 L68 24 L84 12 L100 15 L118 4" />
+        </svg>
+      </div>
+      {["Electronics", "Apparel", "Home"].map((t, i) => (
+        <div key={t} className="sc-phone__row" data-pv="">
+          <span className="sc-phone__dot" />
+          <span className="sc-phone__row-text">{t}</span>
+          <span className="sc-phone__row-val">{["₹48k", "₹31k", "₹19k"][i]}</span>
+        </div>
+      ))}
+      <div className="sc-phone__tabs">
+        <i className="is-on" />
+        <i />
+        <i />
+      </div>
+    </div>
+  );
+}
+
+function AiPreview() {
+  return (
+    <div className="sc-chat">
+      <p className="sc-chat__user" data-pv="">
+        Summarise open tickets
+      </p>
+      <div className="sc-chat__bot" data-pv="">
+        <span className="sc-chat__avatar">
+          <Icon name="sparkles" />
+        </span>
+        <div>
+          <p className="sc-chat__tools">
+            <span>search_docs</span>
+            <span>create_ticket</span>
+          </p>
+          <p className="sc-chat__answer">
+            There are <strong>12 open tickets</strong> — 3 are high priority. I&apos;ve drafted replies for the 5
+            oldest.
+          </p>
+        </div>
+      </div>
+      <div className="sc-chat__input" data-pv="">
+        <span>Ask anything…</span>
+        <Icon name="send" />
+      </div>
+    </div>
+  );
+}
+
 const PIPELINE = [
   { label: "Install dependencies", time: "8s" },
   { label: "Run tests", time: "14s" },
@@ -146,7 +245,7 @@ function CloudPreview() {
   );
 }
 
-const PREVIEWS = { web: WebPreview, cloud: CloudPreview };
+const PREVIEWS = { web: WebPreview, mobile: MobilePreview, ai: AiPreview, cloud: CloudPreview };
 
 export default function HeroShowcase() {
   const [active, setActive] = useState(0);
@@ -183,6 +282,9 @@ export default function HeroShowcase() {
         });
         // Product builds up alongside
         tl.fromTo(q("[data-pv]"), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, 0.35);
+        if (tab.id === "mobile") {
+          tl.fromTo(q(".sc-spark-line"), { strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 1.4 }, 0.9);
+        }
         if (tab.id === "cloud") {
           tl.fromTo(
             q(".sc-pipe__mark"),
@@ -190,6 +292,9 @@ export default function HeroShowcase() {
             { scale: 1, autoAlpha: 1, duration: 0.4, stagger: 0.45, ease: "back.out(2.5)" },
             0.7
           );
+        }
+        if (tab.id === "ai") {
+          tl.fromTo(q(".sc-chat__answer"), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.2 }, 1);
         }
 
         // Tab progress → auto-advance

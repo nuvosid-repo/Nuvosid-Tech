@@ -12,7 +12,7 @@ import "./PageHero.scss";
  * Top banner for inner pages: breadcrumb, eyebrow, split-word title, lead
  * and optional actions (children). Intro waits for the preloader.
  */
-export default function PageHero({ eyebrow, title, segments, lead, children, aside, image, parent }) {
+export default function PageHero({ eyebrow, title, segments, lead, children, aside, image }) {
   const { loaded } = useApp();
   const root = useRef(null);
 
@@ -55,13 +55,6 @@ export default function PageHero({ eyebrow, title, segments, lead, children, asi
                 Home
               </SmartLink>
             </li>
-            {parent && (
-              <li>
-                <SmartLink href={parent.href} className="link-underline">
-                  {parent.label}
-                </SmartLink>
-              </li>
-            )}
             <li aria-current="page">{title}</li>
           </ol>
         </nav>

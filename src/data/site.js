@@ -1,13 +1,14 @@
 // -------------------------------------------------------------
 // Global site configuration.
-// Official company name: "NUVOSID Technology" (no ® — the trademark is not registered yet).
+// ⚠️ PLACEHOLDER contact/social values — replace with official
+// NUVOSID Technology details before launch.
 // -------------------------------------------------------------
 export const site = {
   name: "NUVOSID Technology",
-  shortName: "NUVOSID",
+  shortName: "Nuvosid",
   tagline: "THINK SUCCESS. THINK GROWTH. THINK NUVOSID.",
   description:
-    "NUVOSID Technology is a software development and digital marketing company in Udaipur, Rajasthan — building websites, e-commerce stores and custom web applications, and managing social media marketing for growing businesses.",
+    "NUVOSID Technology transforms ambitious ideas into powerful digital experiences through innovative technology, creative thinking and intelligent solutions.",
   // Public URL of the live site (used for SEO metadata + sitemap). Override with
   // NEXT_PUBLIC_SITE_URL at build time if it ever moves — see deploy/README.md.
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://tech.nuvosid.com").replace(/\/+$/, ""),
@@ -15,12 +16,13 @@ export const site = {
     email: "nuvosid.tech@gmail.com",
     phones: ["+91 88244 70143", "+91 96362 12273"],
     location: "421–425 S.M. Lodha Complex, Near Court Circle, Udaipur\u00a0–\u00a0313001, Rajasthan, India",
-    city: "Udaipur, Rajasthan, India",
   },
-  // Official company profiles only — none are live yet, so nothing is shown.
-  // Add entries like { label: "Instagram", icon: "instagram", href: "https://instagram.com/..." }
-  // (icons available: linkedin, instagram, x, github).
-  social: [],
+  social: [
+    { label: "LinkedIn", icon: "linkedin", href: "#" },
+    { label: "X (Twitter)", icon: "x", href: "#" },
+    { label: "Instagram", icon: "instagram", href: "#" },
+    { label: "GitHub", icon: "github", href: "#" },
+  ],
 };
 
 // Main navigation — every item is its own route.
@@ -46,10 +48,10 @@ export const footerColumns = [
   {
     title: "Services",
     links: [
-      { label: "Software Development", href: "/services/software-development" },
-      { label: "Social Media Marketing", href: "/services/social-media-marketing" },
-      { label: "Complete Branding", href: "/services/social-media-marketing#branding" },
-      { label: "All Services", href: "/services" },
+      { label: "Website Development", href: "/services#website-development" },
+      { label: "Web Applications", href: "/services#web-application-development" },
+      { label: "AI & Automation", href: "/services#ai-automation" },
+      { label: "Cloud Solutions", href: "/services#cloud-solutions" },
     ],
   },
 ];

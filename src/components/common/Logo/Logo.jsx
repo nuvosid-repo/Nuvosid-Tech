@@ -2,8 +2,7 @@ import Image from "next/image";
 import { cx } from "@/lib/utils";
 import "./Logo.scss";
 
-// Official NUVOSID Technology logo, keyed to transparent PNGs from the supplied artwork
-// (the ® mark was removed — the trademark is not registered yet).
+// Official NUVOSID Technology logo, keyed to transparent PNGs from the supplied artwork.
 // Dark mode uses the original white lettering; light mode swaps white for near-black
 // (the green TECHNOLOGY gradient is unchanged). The visible version is switched in CSS
 // via [data-theme], so there is no hydration flicker. `variant` only changes the size.

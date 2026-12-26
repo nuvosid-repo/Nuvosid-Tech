@@ -10,19 +10,19 @@ import Icon from "@/components/ui/Icon";
 import "./AboutSection.scss";
 
 const MISSION =
-  "To help businesses succeed online with dependable software and consistent, professional digital marketing — and to stay a partner they can rely on after launch.";
+  "To help ambitious teams turn ideas into reliable, beautifully engineered software — and to be the partner they trust long after launch.";
 
 const PARTNERS = [
-  { icon: "store", title: "Local businesses", text: "A professional website and an active social media presence." },
-  { icon: "rocket", title: "Growing brands", text: "Online stores, custom applications and campaigns that scale." },
-  { icon: "cap", title: "Institutes", text: "Websites, admin panels and student portals." },
+  { icon: "rocket", title: "Startups", text: "MVPs, first launches and rapid iteration." },
+  { icon: "layers", title: "Growing businesses", text: "Scale products, modernise and automate." },
+  { icon: "shield", title: "Enterprises", text: "Custom platforms, integrations and AI." },
 ];
 
-const SERVICES = ["Business websites", "E-commerce", "Custom web applications", "Website redesign", "Social media marketing", "Complete branding"];
+const INDUSTRIES = ["Fintech", "Healthcare", "E-commerce", "Education", "SaaS", "Logistics", "Real estate"];
 
 /**
  * Who We Are — story on the left; a calm, content-led company profile on
- * the right (mission, who we work with, what we offer).
+ * the right (mission, who we partner with, industries).
  * Motion is limited to a one-time fade-up on scroll.
  */
 export default function AboutSection() {
@@ -57,17 +57,17 @@ export default function AboutSection() {
               id="about-title"
               eyebrow="Who We Are"
               size="md"
-              segments={[{ text: "Technology and", break: true }, { text: "marketing,", break: true }, { text: "under one roof.", highlight: true }]}
+              segments={[{ text: "Engineering at", break: true }, { text: "the speed of", break: true }, { text: "imagination.", highlight: true }]}
             />
             <div className="about__copy">
               <p className="lead-c">
-                NUVOSID Technology is a software development and digital marketing company based in Udaipur,
-                Rajasthan. We build business websites, e-commerce stores and custom web applications using React.js
-                and Next.js.
+                NUVOSID Technology is a technology partner for founders, startups and growing enterprises. We combine product
+                thinking, design craft and modern engineering to build digital products that perform beautifully at
+                scale.
               </p>
               <p className="lead-c">
-                We also run social media and digital marketing for businesses — content, reels, account management,
-                advertising campaigns and Google Business Profile — so your website and your marketing work together.
+                From the first workshop to post-launch optimisation, our team works as an extension of yours —
+                transparent, accountable and obsessed with quality.
               </p>
               <div>
                 <Button href="/services" variant="ghost" size="sm" icon="arrow-right">
@@ -104,7 +104,7 @@ export default function AboutSection() {
               <div className="about__block about__partners">
                 <p className="about__label">
                   <Icon name="sparkles" />
-                  Who we work with
+                  Who we partner with
                 </p>
                 <ul className="about__partner-list">
                   {PARTNERS.map((p) => (
@@ -122,11 +122,11 @@ export default function AboutSection() {
               {/* Industries */}
               <div className="about__block about__industries">
                 <p className="about__label">
-                  <Icon name="layers" />
-                  What we offer
+                  <Icon name="globe" />
+                  Industries we build for
                 </p>
                 <ul className="about__chips">
-                  {SERVICES.map((i) => (
+                  {INDUSTRIES.map((i) => (
                     <li key={i}>{i}</li>
                   ))}
                 </ul>

@@ -301,21 +301,6 @@
     font-size: 0.93rem;
     line-height: 1.65;
   }
-  &__value {
-    display: flex;
-    gap: 0.5rem;
-    margin: 0.75rem 0 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    color: var(--text);
-    svg {
-      flex: none;
-      width: 18px;
-      height: 18px;
-      margin-top: 0.15rem;
-      color: var(--accent);
-    }
-  }
 
   &__label {
     margin: 0;
@@ -357,10 +342,5 @@
     font-size: 1.3rem;
     letter-spacing: 0;
     color: var(--text);
-  }
-  &__note {
-    margin: 0.2rem 0 0;
-    font-size: 0.78rem;
-    color: var(--text-faint);
   }
 }

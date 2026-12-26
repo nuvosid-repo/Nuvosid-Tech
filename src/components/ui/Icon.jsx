@@ -7,31 +7,20 @@ import {
   LuArrowUpRight,
   LuBadgeCheck,
   LuBrainCircuit,
-  LuBriefcase,
-  LuCamera,
-  LuChartLine,
-  LuClapperboard,
   LuCloud,
   LuCode,
   LuCompass,
   LuCpu,
   LuGauge,
-  LuGraduationCap,
-  LuImage,
-  LuLayoutDashboard,
   LuGlobe,
   LuLayers,
   LuMail,
   LuMapPin,
-  LuMegaphone,
   LuMenu,
   LuMoon,
-  LuPalette,
   LuPenTool,
   LuPhone,
-  LuPlug,
   LuQuote,
-  LuRefreshCw,
   LuRocket,
   LuSearch,
   LuSend,
@@ -39,11 +28,8 @@ import {
   LuShoppingCart,
   LuSmartphone,
   LuSparkles,
-  LuStore,
   LuSun,
-  LuTarget,
   LuTerminal,
-  LuWrench,
   LuX,
   LuZap,
 } from "react-icons/lu";
@@ -60,7 +46,7 @@ import {
   SiThreedotjs,
 } from "react-icons/si";
 import { FaAws } from "react-icons/fa";
-import { FaFacebookF, FaGithub, FaGoogle, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FaGithub, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
 // Central icon registry — data files reference icons by key.
 const ICONS = {
@@ -100,20 +86,6 @@ const ICONS = {
   compass: LuCompass,
   terminal: LuTerminal,
   check: LuBadgeCheck,
-  briefcase: LuBriefcase,
-  camera: LuCamera,
-  chart: LuChartLine,
-  reel: LuClapperboard,
-  cap: LuGraduationCap,
-  image: LuImage,
-  dashboard: LuLayoutDashboard,
-  megaphone: LuMegaphone,
-  palette: LuPalette,
-  plug: LuPlug,
-  refresh: LuRefreshCw,
-  store: LuStore,
-  target: LuTarget,
-  wrench: LuWrench,
   // Technology brands
   react: SiReact,
   nextjs: SiNextdotjs,
@@ -131,8 +103,6 @@ const ICONS = {
   x: FaXTwitter,
   instagram: FaInstagram,
   github: FaGithub,
-  facebook: FaFacebookF,
-  google: FaGoogle,
 };
 
 export default function Icon({ name, ...props }) {

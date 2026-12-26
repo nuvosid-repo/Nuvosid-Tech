@@ -79,7 +79,7 @@ ${
 const submittedAt = () =>
   new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
-async function send({ subject, replyTo, ...content }) {
+async function send({ subject, replyTo, attachments, ...content }) {
   const t = getTransporter();
   const from = process.env.SMTP_USER;
   const { html, text } = render(content);
@@ -90,6 +90,7 @@ async function send({ subject, replyTo, ...content }) {
     subject,
     text,
     html,
+    attachments,
   });
 }
 
@@ -110,6 +111,28 @@ export function sendContactEmail(d, meta = {}) {
     ],
     messageLabel: "Project details",
     message: d.message,
+  });
+}
+
+export function sendApplicationEmail(d, resume) {
+  return send({
+    subject: `Job application — ${d.role} — ${d.name}`,
+    replyTo: { name: d.name, address: d.email },
+    heading: `New application: ${d.role}`,
+    rows: [
+      ["Role", d.role],
+      ["Name", d.name],
+      ["Email", d.email],
+      ["Phone", d.phone],
+      ["Experience", d.experience],
+      ["Location", d.location],
+      ["Portfolio / LinkedIn", d.portfolio],
+      ["Resume", resume ? `${resume.filename} (attached)` : "Not attached"],
+      ["Submitted", submittedAt()],
+    ],
+    messageLabel: "Cover note",
+    message: d.message,
+    attachments: resume ? [resume] : undefined,
   });
 }
 
