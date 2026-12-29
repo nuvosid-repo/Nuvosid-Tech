@@ -1,0 +1,320 @@
+@use "styles/abstracts" as *;
+
+// Single service page (/services/<id>)
+
+.svc-label {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.svc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ---------- Overview ----------
+.svc-overview {
+  &__copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+  &__ideal {
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+}
+
+// ---------- What's included ----------
+.svc-features {
+  display: grid;
+  gap: 1.25rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__item {
+    padding: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: $radius-sm;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  &__title {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.15rem;
+  }
+  &__text {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+// ---------- Technologies ----------
+.svc-tech {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__group {
+    padding: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__item {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.55rem 0.95rem 0.55rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: $radius-pill;
+    background: var(--bg);
+    transition:
+      border-color $dur-base $ease-out,
+      transform $dur-base $ease-out;
+    @include hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--brand, var(--text)) 55%, transparent);
+    }
+  }
+  &__logo {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--brand, var(--text)); // brand colour, like the home Technology marquee
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  &__name {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+}
+
+// ---------- Benefits ----------
+.svc-benefits {
+  display: grid;
+  gap: 0.9rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  &--wide {
+    @include up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+  }
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 0.2rem;
+    color: var(--accent);
+  }
+}
+
+// ---------- Related work ----------
+.svc-work {
+  display: grid;
+  gap: 1.25rem;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    @include hover {
+      .svc-work__img img {
+        transform: scale(1.04);
+      }
+      .svc-work__more svg {
+        transform: translateX(4px);
+      }
+    }
+  }
+  &__img {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    img {
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.8s $ease-out;
+    }
+  }
+  &__body {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.25rem 1.4rem 1.4rem;
+  }
+  &__cat {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  &__more {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    svg {
+      transition: transform $dur-base $ease-out;
+    }
+  }
+}
+
+// ---------- FAQs ----------
+.svc-faq {
+  border-top: 1px solid var(--border);
+
+  &__item {
+    border-bottom: 1px solid var(--border);
+    summary {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.35rem 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        color: var(--text-muted);
+        transition: transform $dur-base $ease-out;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+    }
+    &[open] summary svg {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+    p {
+      margin: 0;
+      padding: 0 0 1.5rem;
+      max-width: 60ch;
+      color: var(--text-muted);
+    }
+  }
+}
+
+// ---------- Other services ----------
+.svc-more {
+  display: grid;
+  gap: 1rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+  @include up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__link {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    color: inherit;
+    text-decoration: none;
+    @include hover {
+      .svc-more__arrow {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+  &__title {
+    flex: 1;
+    font-weight: 500;
+  }
+  &__arrow {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--text-faint);
+    transition:
+      color $dur-base $ease-out,
+      transform $dur-base $ease-out;
+  }
+}

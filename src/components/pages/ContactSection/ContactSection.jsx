@@ -92,7 +92,7 @@ export default function ContactSection() {
             <FadeIn className="contact__info">
               <h2 className="display-sm">Talk to our team</h2>
               <p className="lead-c mt-3">
-                Share a few details about your project and we&apos;ll get back to you within one business day.
+                Share a few details about your project and our team will review your requirements and get in touch with you.
               </p>
 
               <ul className="contact__channels">
@@ -142,8 +142,8 @@ export default function ContactSection() {
                   </span>
                   <h3>Thank you — your enquiry is in.</h3>
                   <p>
-                    We&apos;ve received your details and will get back to you within one business day. Need something
-                    sooner? Call us on <span style={{ whiteSpace: "nowrap" }}>{site.contact.phones[0]}</span>.
+                    We&apos;ve received your details and our team will get in touch with you. Need to talk sooner?
+                    Call us on <span style={{ whiteSpace: "nowrap" }}>{site.contact.phones[0]}</span>.
                   </p>
                   <button type="button" className="btn-c btn-c--ghost" onClick={() => setState("idle")}>
                     <span>Send another enquiry</span>

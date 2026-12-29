@@ -1,9 +1,11 @@
 import { site } from "@/data/site";
+import { services } from "@/data/services";
 
 const ROUTES = [
   "",
   "/about",
   "/services",
+  ...services.map((s) => `/services/${s.id}`),
   "/our-work",
   "/careers",
   "/contact",

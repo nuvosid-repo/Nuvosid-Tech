@@ -27,9 +27,8 @@ export default function BrandStatement() {
           <div className="col-lg-4">
             <FadeIn className="brand-statement__aside" delay={0.2}>
               <p className="lead-c">
-                NUVOSID Technology works at the intersection of strategy, design and engineering — crafting intelligent
-                digital platforms that help ambitious brands move faster, scale with confidence and delight their
-                customers.
+                NUVOSID Technology brings design, development and marketing together — building websites and software
+                that help businesses look professional online, work more efficiently and reach more customers.
               </p>
               <p className="brand-statement__signature">
                 <span className="brand-statement__icon">

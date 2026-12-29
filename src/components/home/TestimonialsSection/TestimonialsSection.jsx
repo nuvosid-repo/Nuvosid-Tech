@@ -45,6 +45,9 @@ export default function TestimonialsSection() {
 
   const t = testimonials[index];
 
+  // Nothing to show until real client testimonials are added (src/data/testimonials.js).
+  if (!testimonials.length) return null;
+
   return (
     <section
       ref={root}

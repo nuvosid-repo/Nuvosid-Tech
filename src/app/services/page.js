@@ -9,7 +9,7 @@ import CTASection from "@/components/home/CTASection/CTASection";
 export const metadata = {
   title: "Services",
   description:
-    "Website and web app development, mobile apps, UI/UX design, custom software, AI & automation, e-commerce and cloud solutions by NUVOSID Technology.",
+    "Website development, e-commerce, web applications, admin panels and portals, mobile apps, cloud hosting and social media marketing by NUVOSID Technology in Udaipur.",
   alternates: { canonical: "/services" },
 };
 

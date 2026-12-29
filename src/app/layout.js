@@ -78,7 +78,7 @@ const organizationLd = {
     addressCountry: "IN",
   },
   areaServed: "IN",
-  knowsAbout: ["Website development", "Custom software development", "E-commerce development", "Mobile app development", "UI/UX design", "Cloud solutions"],
+  knowsAbout: ["Website development", "Custom software development", "E-commerce development", "Web application development", "Mobile app development", "Cloud hosting", "Social media marketing"],
 };
 
 export const viewport = {

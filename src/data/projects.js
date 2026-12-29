@@ -1,58 +1,71 @@
-// ⚠️ CONCEPT / PLACEHOLDER PROJECTS — these are not real client engagements.
-// Replace with approved case studies (title, category, image, stack, link).
+// Real projects built by NUVOSID Technology. Only add live, approved work here —
+// no concept or placeholder projects. Images: src/data/images.js → workImages.
+import { workImages } from "./images";
+
 export const projects = [
   {
-    id: "aura-nexus",
+    id: "nuvosid-academy",
     index: "01",
-    category: "Data Platform",
-    type: "Concept Project",
-    title: "Aura Nexus Platform",
+    category: "Education Platform",
+    type: "Live Project",
+    title: "Nuvosid Academy of Design",
     description:
-      "A concept for an enterprise intelligence hub — real-time data visualisation, anomaly detection and a command-centre UI rendered with WebGL.",
-    stack: ["Next.js", "Three.js", "Node.js", "WebSockets"],
-    visual: "nexus",
+      "Website and student platform for Nuvosid Academy of Design — design programmes in UI/UX, fashion, interior and graphic design, with workshops, placement support and online enrolment.",
+    image: workImages.academyHome,
     tone: "accent",
     highlights: [
-      "Live KPI streams rendered in WebGL",
-      "Anomaly detection with alert routing",
-      "Command-centre layout for operations teams",
+      "Programme and course listings by discipline",
+      "Workshops and masterclasses with event details",
+      "Online enrolment, student login and student portal",
+      "Admin panel to manage the academy's content",
     ],
-    href: "/our-work#aura-nexus",
+    specs: [
+      { label: "Status", value: "Live" },
+      { label: "Website", value: "academy.nuvosid.com" },
+    ],
+    url: "https://academy.nuvosid.com",
   },
   {
-    id: "verdant-pay",
+    id: "nuvosid-website",
     index: "02",
-    category: "Fintech",
-    type: "Concept Project",
-    title: "Verdant Pay Global Rail",
+    category: "Corporate Website",
+    type: "Live Project",
+    title: "Nuvosid — Architecture, Engineering & Construction",
     description:
-      "A concept for a cross-border payments console — live transaction flows, treasury analytics and a secure, compliance-ready architecture.",
-    stack: ["React", "Node.js", "MongoDB", "AWS"],
-    visual: "pay",
+      "Corporate website for Nuvosid, a turnkey construction and engineering company — presenting its construction, consultancy and academy services, company story and project portfolio.",
+    image: workImages.nuvosidHome,
     tone: "accent",
     highlights: [
-      "Real-time transaction flow visualisation",
-      "Treasury and FX analytics",
-      "Security and compliance-first architecture",
+      "Service sections for Construction, Consultancy and Academy",
+      "Company profile and project showcase",
+      "Responsive design for desktop and mobile",
     ],
-    href: "/our-work#verdant-pay",
+    specs: [
+      { label: "Status", value: "Live" },
+      { label: "Website", value: "nuvosid.com" },
+    ],
+    url: "https://nuvosid.com",
   },
   {
-    id: "synapse-genomic",
+    id: "nuvosid-technology",
     index: "03",
-    category: "Healthtech",
-    type: "Concept Project",
-    title: "Synapse Genomic Engine",
+    category: "Company Website",
+    type: "Live Project",
+    title: "NUVOSID Technology",
     description:
-      "A concept for an interactive research visualiser — 3D molecular clusters, sequencing pipelines and collaborative annotation tools.",
-    stack: ["Python", "Three.js", "React", "Cloud GPU"],
-    visual: "genome",
+      "Our own company website — an interactive, multi-page site presenting our services, team and work, with a working enquiry form.",
+    image: workImages.techHome,
     tone: "lime",
     highlights: [
-      "Interactive 3D molecular clusters",
-      "Pipeline status and sequencing views",
-      "Collaborative annotation for research teams",
+      "Interactive 3D hero built with Three.js",
+      "Contact and newsletter forms with email delivery",
+      "Deployed on AWS with HTTPS",
     ],
-    href: "/our-work#synapse-genomic",
+    stack: ["Next.js", "React", "GSAP", "Three.js", "AWS"],
+    specs: [
+      { label: "Status", value: "Live" },
+      { label: "Website", value: "tech.nuvosid.com" },
+    ],
+    url: "https://tech.nuvosid.com",
   },
 ];

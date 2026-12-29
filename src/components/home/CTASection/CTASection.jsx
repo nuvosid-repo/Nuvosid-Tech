@@ -29,8 +29,8 @@ export default function CTASection() {
               segments={[{ text: "Have a project in mind?" }, { text: "Let's talk.", highlight: true }]}
             />
             <FadeIn as="p" className="lead-c cta__lead" delay={0.1}>
-              Tell us about your idea, product or platform. We&apos;ll respond within one business day with next steps
-              and a clear proposal.
+              Tell us about your website, software or marketing needs. Our team will review your requirements and get
+              back to you with next steps.
             </FadeIn>
             <FadeIn className="cta__actions" delay={0.2}>
               <Button href="/contact" icon="arrow-right">

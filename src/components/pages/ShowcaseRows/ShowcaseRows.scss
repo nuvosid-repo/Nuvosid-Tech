@@ -94,3 +94,47 @@
     margin-top: 2rem;
   }
 }
+
+// Browser-framed screenshot of a live project (Our Work page)
+.showcase__shot {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  background: var(--bg);
+
+  &-bar {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong, var(--border));
+    }
+    p {
+      overflow: hidden;
+      margin: 0 0 0 0.6rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &-img {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    img {
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.8s $ease-out;
+    }
+  }
+
+  .showcase__row:hover &-img img {
+    transform: scale(1.03);
+  }
+}

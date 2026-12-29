@@ -124,6 +124,7 @@ export default function Footer() {
           <div className="footer__col footer__about">
             <Logo variant="full" />
             <p>{site.description}</p>
+            {site.social.length > 0 && (
             <ul className="footer__social" aria-label="Social media">
               {site.social.map((s) => (
                 <li key={s.label}>
@@ -141,6 +142,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            )}
           </div>
 
           {footerColumns.map((col) => (

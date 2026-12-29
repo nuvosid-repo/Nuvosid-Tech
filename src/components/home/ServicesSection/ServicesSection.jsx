@@ -172,7 +172,7 @@ export default function ServicesSection() {
                 </div>
 
                 <div data-anim>
-                  <p className="services__label mono">Core Stack</p>
+                  <p className="services__label mono">Includes</p>
                   <ul className="services__stack">
                     {s.stack.map((t) => (
                       <li className="chip" key={t}>
@@ -187,7 +187,7 @@ export default function ServicesSection() {
                     <p className="services__label mono">{s.metric.label}</p>
                     <p className="services__metric">{s.metric.value}</p>
                   </div>
-                  <Button href={`/services#${s.id}`} size="sm">
+                  <Button href={`/services/${s.id}`} size="sm">
                     Explore Service
                   </Button>
                 </div>

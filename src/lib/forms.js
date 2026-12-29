@@ -4,7 +4,7 @@
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_RE = /^[+()\-\s\d]{7,20}$/;
 
-export const BUDGETS = ["Not sure yet", "Under $5k", "$5k – $15k", "$15k – $50k", "$50k+"];
+export const BUDGETS = ["Not sure yet", "Under ₹50,000", "₹50,000 – ₹1,00,000", "₹1,00,000 – ₹3,00,000", "₹3,00,000+"];
 export const EXPERIENCE = ["Fresher", "0–1 years", "1–3 years", "3–5 years", "5+ years"];
 
 // Resume upload. Kept under 4 MB so it fits hosting request-size limits (e.g. Vercel's 4.5 MB).

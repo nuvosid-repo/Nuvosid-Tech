@@ -10,12 +10,10 @@ import codeDarkJpg from "@/assets/stock/code-dark.jpg";
 import officeHallJpg from "@/assets/stock/office-hall.jpg";
 import officeLoftJpg from "@/assets/stock/office-loft.jpg";
 import officeWindowJpg from "@/assets/stock/office-window.jpg";
-import serviceAiJpg from "@/assets/stock/service-ai.jpg";
 import serviceCloudJpg from "@/assets/stock/service-cloud.jpg";
 import serviceEcommerceJpg from "@/assets/stock/service-ecommerce.jpg";
 import serviceMobileJpg from "@/assets/stock/service-mobile.jpg";
 import serviceSoftwareJpg from "@/assets/stock/service-software.jpg";
-import serviceUiuxJpg from "@/assets/stock/service-uiux.jpg";
 import serviceWebappJpg from "@/assets/stock/service-webapp.jpg";
 import serviceWebsiteJpg from "@/assets/stock/service-website.jpg";
 import teamCollabJpg from "@/assets/stock/team-collab.jpg";
@@ -24,6 +22,14 @@ import teamLaptopsJpg from "@/assets/stock/team-laptops.jpg";
 import teamMeetingJpg from "@/assets/stock/team-meeting.jpg";
 import teamPresentationJpg from "@/assets/stock/team-presentation.jpg";
 import teamWorkshopJpg from "@/assets/stock/team-workshop.jpg";
+import academyHomeJpg from "@/assets/work/academy-home.jpg";
+import academyCoursesJpg from "@/assets/work/academy-courses.jpg";
+import academyWorkshopsJpg from "@/assets/work/academy-workshops.jpg";
+import academyPlacementJpg from "@/assets/work/academy-placement.jpg";
+import academyAboutJpg from "@/assets/work/academy-about.jpg";
+import nuvosidHomeJpg from "@/assets/work/nuvosid-home.jpg";
+import nuvosidServicesJpg from "@/assets/work/nuvosid-services.jpg";
+import techHomeJpg from "@/assets/work/tech-home.jpg";
 
 const img = (src, alt) => ({ src, alt });
 
@@ -46,11 +52,23 @@ export const images = {
 // Keyed by service id (src/data/services.js)
 export const serviceImages = {
   "website-development": img(serviceWebsiteJpg, "Laptop showing website code on a clean desk"),
-  "web-application-development": img(serviceWebappJpg, "Web application dashboard with charts"),
-  "mobile-app-development": img(serviceMobileJpg, "Developer testing a mobile app next to a laptop"),
-  "ui-ux-design": img(serviceUiuxJpg, "Designer sketching wireframes on paper"),
-  "custom-software-development": img(serviceSoftwareJpg, "Close-up of application source code"),
-  "ai-automation": img(serviceAiJpg, "Abstract illustration of artificial intelligence"),
   "ecommerce-development": img(serviceEcommerceJpg, "Customer paying at a shop counter"),
+  "web-application-development": img(serviceWebappJpg, "Web application dashboard with charts"),
+  "admin-panels-portals": img(serviceSoftwareJpg, "Close-up of application source code"),
+  "mobile-app-development": img(serviceMobileJpg, "Developer testing a mobile app next to a laptop"),
   "cloud-solutions": img(serviceCloudJpg, "Server racks in a data centre"),
+  "social-media-marketing": img(analyticsLaptopJpg, "Analytics dashboard open on a laptop"),
+};
+
+// Screenshots of live websites built by NUVOSID Technology (src/assets/work).
+
+export const workImages = {
+  academyHome: img(academyHomeJpg, "Nuvosid Academy of Design website — home page"),
+  academyCourses: img(academyCoursesJpg, "Nuvosid Academy of Design website — programmes page"),
+  academyWorkshops: img(academyWorkshopsJpg, "Nuvosid Academy of Design website — masterclasses page"),
+  academyPlacement: img(academyPlacementJpg, "Nuvosid Academy of Design website — placement page"),
+  academyAbout: img(academyAboutJpg, "Nuvosid Academy of Design website — about page"),
+  nuvosidHome: img(nuvosidHomeJpg, "Nuvosid construction company website — home page"),
+  nuvosidServices: img(nuvosidServicesJpg, "Nuvosid website — construction, consultancy and academy services"),
+  techHome: img(techHomeJpg, "NUVOSID Technology website — home page"),
 };

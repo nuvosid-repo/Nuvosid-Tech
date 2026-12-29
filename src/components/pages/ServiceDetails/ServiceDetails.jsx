@@ -60,7 +60,7 @@ export default function ServiceDetails() {
                 ))}
               </ul>
 
-              <ul className="service-details__stack" aria-label="Core stack">
+              <ul className="service-details__stack" aria-label="Includes">
                 {s.stack.map((t) => (
                   <li className="chip" key={t}>
                     {t}
@@ -73,8 +73,8 @@ export default function ServiceDetails() {
                   <p className="mono service-details__label">{s.metric.label}</p>
                   <p className="service-details__metric">{s.metric.value}</p>
                 </div>
-                <SmartLink href={`/contact?service=${s.id}`} className="link-arrow">
-                  Discuss this <Icon name="arrow-right" />
+                <SmartLink href={`/services/${s.id}`} className="link-arrow">
+                  View details <Icon name="arrow-right" />
                 </SmartLink>
               </footer>
             </FadeIn>

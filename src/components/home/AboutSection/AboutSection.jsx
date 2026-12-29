@@ -10,15 +10,15 @@ import Icon from "@/components/ui/Icon";
 import "./AboutSection.scss";
 
 const MISSION =
-  "To help ambitious teams turn ideas into reliable, beautifully engineered software — and to be the partner they trust long after launch.";
+  "To help businesses grow with reliable websites, software and marketing — and to be the partner they trust long after launch.";
 
 const PARTNERS = [
-  { icon: "rocket", title: "Startups", text: "MVPs, first launches and rapid iteration." },
-  { icon: "layers", title: "Growing businesses", text: "Scale products, modernise and automate." },
-  { icon: "shield", title: "Enterprises", text: "Custom platforms, integrations and AI." },
+  { icon: "rocket", title: "Local businesses", text: "Websites, online stores and social media." },
+  { icon: "layers", title: "Growing companies", text: "Web applications, portals and integrations." },
+  { icon: "shield", title: "Institutes", text: "Academy websites, student portals and admin panels." },
 ];
 
-const INDUSTRIES = ["Fintech", "Healthcare", "E-commerce", "Education", "SaaS", "Logistics", "Real estate"];
+const INDUSTRIES = ["Business websites", "E-commerce", "Web applications", "Mobile apps", "Admin panels", "Student portals", "Cloud hosting", "Social media marketing"];
 
 /**
  * Who We Are — story on the left; a calm, content-led company profile on
@@ -61,13 +61,13 @@ export default function AboutSection() {
             />
             <div className="about__copy">
               <p className="lead-c">
-                NUVOSID Technology is a technology partner for founders, startups and growing enterprises. We combine product
-                thinking, design craft and modern engineering to build digital products that perform beautifully at
-                scale.
+                NUVOSID Technology is a software development and digital marketing company based in Udaipur. We design and
+                build websites, e-commerce stores, web applications and admin portals — and help businesses grow online
+                with social media marketing.
               </p>
               <p className="lead-c">
-                From the first workshop to post-launch optimisation, our team works as an extension of yours —
-                transparent, accountable and obsessed with quality.
+                From the first conversation to launch and ongoing support, our team works closely with you — clear,
+                accountable and careful about quality.
               </p>
               <div>
                 <Button href="/services" variant="ghost" size="sm" icon="arrow-right">
@@ -123,7 +123,7 @@ export default function AboutSection() {
               <div className="about__block about__industries">
                 <p className="about__label">
                   <Icon name="globe" />
-                  Industries we build for
+                  What we build
                 </p>
                 <ul className="about__chips">
                   {INDUSTRIES.map((i) => (

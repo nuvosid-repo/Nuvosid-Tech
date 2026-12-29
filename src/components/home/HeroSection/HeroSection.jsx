@@ -18,13 +18,12 @@ const HEADLINE = [
   { text: "that help businesses grow.", highlight: true },
 ];
 
-const CAPABILITIES = ["Web & mobile apps", "AI & automation", "Cloud & DevOps", "UI/UX design"];
+const CAPABILITIES = ["Websites & e-commerce", "Web & mobile apps", "Cloud hosting", "Social media marketing"];
 
 const STACK = [
   { icon: "react", label: "React" },
   { icon: "nextjs", label: "Next.js" },
   { icon: "nodejs", label: "Node.js" },
-  { icon: "python", label: "Python" },
   { icon: "aws", label: "AWS" },
 ];
 
@@ -143,8 +142,8 @@ export default function HeroSection() {
           <RevealText as="h1" id="hero-title" mode="manual" segments={HEADLINE} className="hero__title display-xl" />
 
           <p className="hero__lead lead-c" data-reveal="">
-            NUVOSID Technology designs, builds and scales websites, web platforms, mobile apps and AI-powered software for
-            startups and growing enterprises.
+            NUVOSID Technology builds websites, e-commerce stores, web applications and mobile apps — and helps
+            businesses grow with social media marketing.
           </p>
 
           <div className="hero__ctas" data-reveal="">
@@ -202,8 +201,8 @@ export default function HeroSection() {
             </div>
           ))}
           <div className="hero__stat">
-            <dt className="hero__stat-label">Response time</dt>
-            <dd className="hero__stat-value">24h</dd>
+            <dt className="hero__stat-label">Based in</dt>
+            <dd className="hero__stat-value">Udaipur</dd>
           </div>
         </dl>
       </div>

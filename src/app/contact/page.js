@@ -4,7 +4,7 @@ import ContactSection from "@/components/pages/ContactSection/ContactSection";
 
 export const metadata = {
   title: "Contact",
-  description: "Tell NUVOSID Technology about your project — websites, apps, AI and cloud. We reply within one business day.",
+  description: "Tell NUVOSID Technology about your project — websites, e-commerce, web applications, cloud hosting or social media marketing.",
   alternates: { canonical: "/contact" },
 };
 

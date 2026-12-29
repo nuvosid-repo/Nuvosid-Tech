@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, MQ, useGSAP } from "@/lib/animations";
-import { images } from "@/data/images";
+import { workImages } from "@/data/images";
 import { cx } from "@/lib/utils";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/animations/FadeIn";
@@ -11,28 +11,29 @@ import Icon from "@/components/ui/Icon";
 import CurvedGallery from "./CurvedGallery";
 import "./GallerySection.scss";
 
+// Screenshots of live websites we have built (see src/data/projects.js).
 const DEFAULT_ITEMS = [
-  { ...images.officeLoft, caption: "The studio", note: "Where every project starts" },
-  { ...images.teamMeeting, caption: "Sprint planning", note: "Clear goals, every two weeks" },
-  { ...images.teamDiscussion, caption: "Design reviews", note: "Details debated, decisions made" },
-  { ...images.teamPresentation, caption: "Demo days", note: "Working software, shown early" },
-  { ...images.codeDark, caption: "Deep work", note: "Focused time to build it right" },
-  { ...images.analyticsLaptop, caption: "Measuring impact", note: "Shipping is the start, not the end" },
-  { ...images.officeWindow, caption: "Room to think", note: "Calm space for clear thinking" },
+  { ...workImages.academyHome, caption: "Nuvosid Academy of Design", note: "academy.nuvosid.com — home" },
+  { ...workImages.nuvosidHome, caption: "Nuvosid", note: "nuvosid.com — architecture, engineering & construction" },
+  { ...workImages.academyCourses, caption: "Academy programmes", note: "Course listings by discipline" },
+  { ...workImages.techHome, caption: "NUVOSID Technology", note: "tech.nuvosid.com — our own website" },
+  { ...workImages.academyWorkshops, caption: "Academy masterclasses", note: "Workshops and event details" },
+  { ...workImages.nuvosidServices, caption: "Nuvosid services", note: "Construction, consultancy & academy" },
+  { ...workImages.academyPlacement, caption: "Academy placement", note: "Career outcomes page" },
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
 
 /**
- * "Inside Nuvosid" — a curved three.js photo ribbon with drag, click-to-focus
+ * "Our Work" — a curved three.js ribbon of live project screenshots with drag, click-to-focus
  * and gentle autoplay; GSAP drives the caption swap and section reveal.
  * Falls back to a scroll-snap strip if WebGL is unavailable. Used on Home
  * and Careers.
  */
 export default function GallerySection({
-  eyebrow = "Inside Nuvosid",
-  segments = [{ text: "Where ideas" }, { text: "take shape.", highlight: true }],
-  lead = "A small, senior team that plans together, builds together and ships with care.",
+  eyebrow = "Our Work",
+  segments = [{ text: "Live projects," }, { text: "built by us.", highlight: true }],
+  lead = "A look at websites and platforms our team has designed, developed and launched.",
   items = DEFAULT_ITEMS,
   alt = false,
 }) {
